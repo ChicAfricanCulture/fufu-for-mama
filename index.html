@@ -564,9 +564,9 @@ const KOREA={
      {id:"greens",ask:"Which greens go in?",items:["spinach","hobakip","kkaennip"]},
      {id:"heat",ask:"How much pepper?",items:["cheongyang","gochugaru","mild"]}]}},
   items:{
-   pumpkinseed:{name:"Pumpkin seeds, ground",ko:"호박씨",art:"sPumpkinSeed",kind:"close",hint:"Gourd seeds, ground fine",title:"Pumpkin-seed egusi",bits:"curd",bcol:"#e9dca0",col:"#d8bd5c",
-    mama:"Pumpkin seeds! Ground fine, they stand in for egusi.",line:"Ground pumpkin seeds gave it a nutty body, the closest thing to egusi.",
-    note:"Egusi are the seeds of certain melons and gourds. Pumpkin seeds are gourd seeds too, so cooks abroad grind them as a stand-in."},
+   pumpkinseed:{name:"Pumpkin + sunflower seeds (half and half)",ko:"호박씨 + 해바라기씨",art:"sPumpkinSeed",kind:"close",hint:"Ground together, the right texture",title:"Half-and-half egusi",bits:"curd",bcol:"#e9dca0",col:"#d8bd5c",
+    mama:"Pumpkin and sunflower seeds, half and half! Ground together, they stand in for egusi. Pumpkin alone is off in texture.",line:"A half-and-half mix of pumpkin and sunflower seeds gave it a nutty body and the right texture, the closest thing to egusi.",
+    note:"Egusi are the seeds of certain melons and gourds. Pumpkin seeds alone can't stand in, because the texture is off. Cooks abroad grind them half and half with sunflower seeds, which gives the right texture."},
    perillaseed:{name:"Perilla seed powder",ko:"들깨가루",art:"sPerillaSeed",kind:"cousin",hint:"Korean nutty seed powder",title:"Perilla egusi",bits:"curd",bcol:"#cdbd98",col:"#bfa57a",
     mama:"들깨가루! Koreans thicken soups with this. Nutty, like our seeds.",line:"Perilla seed powder made it thick, creamy and nutty.",
     note:"Perilla seed powder (deulkkae-garu, 들깨가루) is stirred into Korean soups to make them thick, creamy and nutty. Here it plays the part of the egusi seeds."},
@@ -611,7 +611,7 @@ const KOREA={
     note:"Mild is a choice too. Pepper can be added at the table, a little at a time."}},
   echoes:[
    {soup:"okra",all:["aeuk","doenjang"],say:"Mallow with doenjang is the classic Korean way to cook aeuk, in a soup called aeuk-guk. Okra's cousin, in a Korean soup."},
-   {soup:"egusi",all:["pumpkinseed","hobakip"],say:"Pumpkin seeds and pumpkin leaves: both from the gourd family, like egusi itself."},
+   {soup:"egusi",all:["pumpkinseed","hobakip"],say:"The pumpkin in this half-and-half mix, and pumpkin leaves, are both from the gourd family, like egusi itself."},
    {soup:"egusi",all:["perillaseed"],say:"Koreans already thicken soups with perilla seed powder, for example deulkkae-tang (들깨탕). The ajumma would feel at home."}]
  }
 };
@@ -768,7 +768,9 @@ const SOUP_ART={
  sOkra:{w(c){const pod=(dx,dy,fill)=>{c.save();c.translate(dx,dy);fp(c,'M16 74 C20 52 40 30 64 18 C72 14 77 20 72 27 C60 46 46 64 36 80 C30 86 14 82 16 74Z',fill,'#2f6a22',2);
    ln(c,[[26,72,48,38],[32,74,56,36],[24,66,40,42]],'#2f6a22',1.4);fp(c,'M64 18 C68 10 76 12 78 16 C76 22 72 25 66 24Z','#2f5a22','#1f3f16',1.5);c.restore()};
   pod(10,8,'#6fb04a');pod(-8,-2,'#4f9a3a');}},
- sPumpkinSeed:{w(c){[[32,38,-.5],[62,34,.4],[48,62,.1],[74,64,-.3],[22,68,.5]].forEach(a=>{el(c,a[0],a[1],12,19,a[2],'#e8e4c4','#a9a273',2);el(c,a[0],a[1],8,14,a[2],'#7fa84a');ln(c,[[a[0]-1,a[1]-9,a[0]-1,a[1]+8]],'#5e8530',1.2)});}},
+ sPumpkinSeed:{w(c){[[28,34,-.5],[72,36,.45],[44,72,.1]].forEach(a=>{el(c,a[0],a[1],12,19,a[2],'#e8e4c4','#a9a273',2);el(c,a[0],a[1],8,14,a[2],'#7fa84a');ln(c,[[a[0]-1,a[1]-9,a[0]-1,a[1]+8]],'#5e8530',1.2)});
+  const sun=(x,y,rot)=>{c.save();c.translate(x,y);c.rotate(rot);fp(c,'M0 -16 C8 -8 9 6 4 16 C2 20 -2 20 -4 16 C-9 6 -8 -8 0 -16Z','#6b5438','#3e2e1c',1.6);ln(c,[[-3,-8,-2,12],[3,-8,2,12]],'#3e2e1c',1.2);el(c,0,2,3,8,0,'#d9c9a0');c.restore()};
+  sun(58,64,.4);sun(22,68,-.35);}},
  sPerillaSeed:{w(c){fp(c,'M14 56 C14 80 32 90 50 90 C68 90 86 80 86 56Z','#8f6a4a','#5e4028',2);
   fp(c,'M20 58 C24 36 38 26 50 26 C62 26 76 36 80 58Z','#a69072','#6e5a3c',1.5);
   [[36,44],[48,38],[60,46],[42,52],[54,54],[68,54],[30,54]].forEach(a=>dt(c,[[a[0],a[1],2.2]],'#6e5a3c'));dt(c,[[44,44,1.2],[58,40,1.2],[50,50,1.2]],'#d9c9a6');

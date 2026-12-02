@@ -6,7 +6,7 @@ Plain words, for players. Newest first.
 
 GamePix has v1.5 (it is in review). When v1.6 and v1.7 go up together, this is everything players will see that is new since v1.5:
 
-- **A soup step (v1.7).** After you make the fufu, you help Mama make a soup to go with it. Pick egusi or okra, then choose what gives it body, deep flavor, greens and heat from the Korean market. Nothing is scored, and nothing is wrong. Mama explains each choice. You can skip it any time, or turn it off in Settings.
+- **A soup step (v1.7).** After you make the fufu, you help Mama make a soup to go with it. Pick egusi or okra, then choose what gives it body, deep flavor, greens and heat from the Korean market. For egusi, the close stand-in is pumpkin + sunflower seeds, half and half (pumpkin seeds alone are off in texture). Nothing is scored, and nothing is wrong. Mama explains each choice. You can skip it any time, or turn it off in Settings. The soup facts were checked and verified by Ivy.
 - **Mama's reaction now includes the soup.** The result screen shows the soup you made and a line from Mama. Her face and your stars still depend on the fufu only.
 - **A new Soups page in the Recipe book (v1.7).** Two soups and 15 soup ingredients to unlock.
 - **Mama's closing tip changed (v1.7).** When she gives you a star, she now asks you to try both soups.
@@ -18,12 +18,13 @@ GamePix has v1.5 (it is in review). When v1.6 and v1.7 go up together, this is e
 
 ## v1.7: the soup step (Dec 2, 2026)
 
-Not uploaded anywhere yet. Waiting for Ivy to check the soup facts.
+The soup facts were checked and verified by Ivy. One correction: pumpkin seeds alone can't stand in for egusi, because the texture is off. The real stand-in is a half-and-half mix of pumpkin and sunflower seeds.
+
 
 - After the taste test, a button now says **Now the soup**. Mama says, "Fufu is never eaten alone, my child."
 - Choose **egusi soup** or **okra soup**.
 - Four quick choices, three each, about 30 to 60 seconds in all:
-  - **The body:** pumpkin seeds, perilla seed powder or potato starch for egusi. Okra, Korean mallow (aeuk) or grated Korean yam (ma) for the okra "draw".
+  - **The body:** pumpkin + sunflower seeds (half and half), perilla seed powder or potato starch for egusi. Okra, Korean mallow (aeuk) or grated Korean yam (ma) for the okra "draw".
   - **The depth:** dried anchovies, doenjang or beef.
   - **The greens:** spinach, Korean pumpkin leaves or perilla leaves.
   - **The heat:** cheongyang chili, gochugaru or mild.
