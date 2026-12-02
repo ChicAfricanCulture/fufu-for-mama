@@ -112,6 +112,34 @@ button:focus-visible,.slot:focus-visible{outline:3px solid #1e66f5;outline-offse
 .sub{text-align:center;font-size:1.02rem}
 .tip{background:#eaf6ee;border-left:5px solid var(--green);border-radius:12px;padding:10px 12px;font-size:.98rem;line-height:1.35}
 .tip:empty,.missed:empty,#resbox:empty{display:none}
+/* result screen: the Try again / Next row stays in view; in short frames the face shrinks and sits beside Mama's words */
+.momhead{display:flex;flex-direction:column;gap:10px}
+#s-mom .actions{position:sticky;bottom:0;z-index:2;background:linear-gradient(rgba(255,225,179,0),#ffe1b3 30%);padding:12px 0 2px;margin-top:auto}
+.tip .nm{display:block;margin-top:6px}
+.tip .nmnote{display:block;margin-top:4px;font-size:.86rem;color:#4b5b50}
+.badge{pointer-events:none}
+@media (max-height:560px){
+ #s-mom{gap:6px !important;padding:6px 12px !important}
+ #s-mom .momhead{flex-direction:row;align-items:center;gap:10px;padding-right:96px}
+ #s-mom .momhead #momface{width:76px !important;height:76px !important;margin:0 !important;flex:none}
+ #s-mom .momtxt{flex:1;min-width:0}
+ #s-mom .say{font-size:1.15rem;min-height:0;text-align:left}
+ #s-mom .sub{font-size:.85rem;text-align:left;line-height:1.25}
+ #s-mom .tip{font-size:.88rem;line-height:1.28;padding:6px 10px}
+ #s-mom .tip .nm{margin-top:3px}
+ #s-mom .tip .nmnote{margin-top:2px;font-size:.8rem}
+ #s-mom .dyk{font-size:.85rem;padding:6px 10px;line-height:1.25}
+ #s-mom #resbox{padding:6px 10px;font-size:.9rem}
+ #s-mom #resbox small{display:none}
+ #s-mom #resbox{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px}
+ #s-mom #resbox>div:first-child{font-size:1.05rem !important}
+ #s-mom .row:not(.actions) button{min-height:36px;padding:4px 10px;font-size:.9rem}
+ #s-mom .missed{font-size:.85rem;padding:6px 10px}
+ #s-mom .actions{padding:8px 0 0}
+ #s-mom .actions button{min-height:40px;padding:6px 12px}
+}
+.tutfirst .meter,.tutfirst .trip{visibility:hidden}
+
 .missed{background:#fff;border-radius:12px;padding:10px 12px;font-size:.95rem;line-height:1.35}
 .missed li{margin:3px 0}
 canvas.face{display:block;margin:0 auto}
@@ -212,14 +240,14 @@ button.bigbuy{font-size:1.15rem;min-height:56px}
  </section>
 
  <section id="s-mom" class="screen" aria-label="Mama's reaction">
-  <canvas id="momface" class="face" width="220" height="220" aria-hidden="true" style="margin-top:30px"></canvas>
-  <div class="say" id="say" aria-live="polite"></div>
-  <div class="sub" id="saysub"></div>
+  <div class="momhead"><canvas id="momface" class="face" width="220" height="220" aria-hidden="true" style="margin-top:30px"></canvas>
+  <div class="momtxt"><div class="say" id="say" aria-live="polite"></div>
+  <div class="sub" id="saysub"></div></div></div>
   <div class="tip" id="tip"></div>
   <div class="dyk" id="dyk"></div>
   <div class="card center" id="resbox"></div>
   <div class="missed" id="missed"></div>
-  <div class="row"><button id="b-retry" class="alt grow">Try again</button><button id="b-next" class="grow">Next level</button></div>
+  <div class="row actions"><button id="b-retry" class="alt grow">Try again</button><button id="b-next" class="grow">Next level</button></div>
   <div class="row"><button id="b-share" class="gold grow">Share card</button><button id="b-home" class="alt grow">Menu</button></div>
  </section>
 
@@ -506,21 +534,30 @@ const MAMA_NEXT={
  loved:{market:true,scarce:[],more:[],say:'You listened. The stall kept a little extra of what you chose.'},
  close:{market:true,scarce:[],more:['ma','potstarch','cassava','puna'],say:'Close. A little more yam or starch today, so you can finish it.'}
 };
+
+/* One short sentence for the result screen. The longer text above stays on the level card and in Mama's first text. */
+const MAMA_BRIEF={empty:'more yam and potato starch.',diff:'less garri, semo and wheat. Look for cassava or yam.',bean:'less bean flour, more yam.',water:'add the water slowly.',beat:'pound on a steady beat.',
+ tteok:'less tteok, more real starch.',glue:'less tapioca, more yam and cassava.',sweet:'less sweet potato.',jelly:'less kudzu, more yam or taro.',chewy:'less rice flour, more yam or potato starch.',
+ potato:'less plain potato, more potato starch.',mono:'',enough:'cheaper good starches come by more.',pull:'more potato starch, yam and cassava.',taste:'more yam, taro and cassava.',
+ blend:'a second starch comes by more, so you can blend.',loved:'',close:'a little more yam and starch.'};
+const lcName=n=>n.replace(/\b(?!Korean|Puna)([A-Z][a-z]+)/g,w=>w.toLowerCase());
 function rememberMama(R){
  const spec=MAMA_NEXT[R.lesson]||MAMA_NEXT.close;
  const scarce=(spec.scarce||[]).slice(), more=(spec.more||[]).slice();
- let say=spec.say;
+ let say=spec.say,brief=MAMA_BRIEF[R.lesson]||MAMA_BRIEF.close;
  if(R.lesson==='mono'&&R.top&&ING[R.top]){
   scarce.push(R.top);
   more.push(...['potstarch','cassava','ma','plantain','puna'].filter(i=>i!==R.top));
   say=`All ${ING[R.top].name} last time. Today that one will be harder to find, and another starch will come by more. Fufu is often a blend.`;
+  brief=`less ${lcName(ING[R.top].name)}, and another starch to blend.`;
  }
  if(R.lesson==='loved'){
   const names=[];
   for(const id of [...new Set(R.ids||[])]) if(ING[id]&&(ING[id].tier==='gold'||ING[id].tier==='good')&&names.length<3){more.push(id);names.push(ING[id].name)}
-  if(names.length) say=`You listened. Today the stall kept a little extra ${names.join(', ')}.`;
+  if(names.length){say=`You listened. Today the stall kept a little extra ${names.join(', ')}.`;brief=`extra ${names.map(lcName).join(', ')}.`}
+  else brief='extra of what you chose.';
  }
- SV.mamaLesson={code:R.lesson,say,scarce,more,market:spec.market!==false};
+ SV.mamaLesson={code:R.lesson,say,brief,scarce,more,market:spec.market!==false};
  persist();
 }
 function tunePool(pool, lesson){
@@ -581,14 +618,15 @@ let M=null,raf=0;
 const mcv=$('#mcv'),mctx=mcv.getContext('2d');
 function startLevel(n){stopAll();const base=LEVELS[n];
  const lesson=SV.mamaLesson||null;
+ const ft=n===1&&!SV.best[1]; /* very first visit: one prompt, then the rest */
  const hits=lessonHits(base, lesson);
  const L=Object.assign({}, base, {lanes:base.lanes.map(c=>Object.assign({}, c, {pool:tunePool(c.pool, lesson)}))});
  const hello=lesson?(hits||lesson.market===false?lesson.say:lesson.say+' This market doesn\'t sell that one, so take the closest cousin you see.'):'';
- M={n,L,relaxed:!!SV.relaxed,wallet:Object.assign({},L.wallet),basket:[],t:0,dur:L.time,lanes:[],seen:{},goldT:-99,goldN:0,stage:-1,ended:false,paused:false,flyers:[],last:0,focusKey:'',uid:0,slow:1,chat:[],hints:{},fired:{},info:null,tut:n===1?{step:'learn'}:null,svc:false,said:{},hello};
- show('s-market');faceCanvas($('#mface'),0);renderBasket();renderMeter();coach(n===1?'learn':null);$('#combo').className='combo';$('#ajm').className='ajm';ajmFace();
+ M={n,L,relaxed:!!SV.relaxed,wallet:Object.assign({},L.wallet),basket:[],t:0,dur:L.time,lanes:[],seen:{},goldT:-99,goldN:0,stage:-1,ended:false,paused:false,flyers:[],last:0,focusKey:'',uid:0,slow:1,chat:[],hints:{},fired:{},info:null,tut:n===1?{step:'learn'}:null,svc:false,said:{},hello,ft,fav:new Set(lesson&&lesson.market!==false?lesson.more:[]),scar:new Set(lesson&&lesson.market!==false?lesson.scarce:[])};
+ show('s-market');$('#s-market').classList.toggle('tutfirst',ft);faceCanvas($('#mface'),0);renderBasket();renderMeter();coach(n===1?'learn':null);$('#combo').className='combo';$('#ajm').className='ajm';ajmFace();
  requestAnimationFrame(()=>{if(!M||M.n!==n)return;layoutMarket(true);renderWallet();setStage(0);
-  toast(hello?'Mama changed what the stalls are selling today.':n===1?'Tap a tile to learn about it.':n===2?'Some stalls sell out (품절). Wait for the next one.':'Dry goods closes for lunch now and then (점심시간).', hello?5200:4500);
-  setTimeout(()=>{if(M&&M.n===n&&!M.ended)ajm('어서오세요! Welcome!')},900);
+  toast(hello?'Mama changed the stalls today. Look for the tags.':n===1?(ft?'':'Tap a tile to learn about it.'):n===2?'Some stalls sell out (품절). Wait for the next one.':'Dry goods closes for lunch now and then (점심시간).', hello?5200:4500);
+  if(!ft)setTimeout(()=>{if(M&&M.n===n&&!M.ended)ajm('어서오세요! Welcome!')},900);
   ambStart();M.last=now();loop();});}
 function layoutMarket(fill){if(!M)return;const r=mcv.getBoundingClientRect(),d=DPR();const W0=Math.max(200,r.width),H0=Math.max(160,r.height);const LH=TH+24,cfg=M.L.lanes;
  mcv.width=Math.round(W0*d);mcv.height=Math.round(H0*d);
@@ -643,6 +681,9 @@ function drawMarket(){const c=mctx,d=DPR()*M.k;c.setTransform(d,0,0,d,0,0);c.cle
    if(t.gold){c.save();c.shadowColor='#ffcc00';c.shadowBlur=SV.reduced?14:12+8*Math.sin(tm*6);framePath(c,f,X,R.y,TW,TH);c.fillStyle='#ffd23f';c.fill();c.restore()}
    c.drawImage(sprite(t.id,f,M.k),X-4,R.y-4,TW+8,TH+8);
    {const ix=X+TW-13,iy=R.y+13;dt(c,[[ix,iy]],'rgba(43,26,16,.5)',9.5);dt(c,[[ix,iy]],'#fff',8);tx(c,'i',ix,iy+.5,11.5,'#1e5fa8',900);}
+   if(!t.sold&&canAfford(t)){const tag=M.scar.has(t.id)?'scarce':M.fav.has(t.id)?'extra':'';
+    if(tag){const sc=clamp(.95/M.k,1,1.7),lab=tag==='scarce'?'SCARCE':sc>1.15?'EXTRA':'EXTRA TODAY',bw=Math.min(TW-6,(lab==='EXTRA TODAY'?58:lab==='SCARCE'?46:36)*sc),bh=14*sc,bx=X+(TW-bw)/2,by=R.y+ARTH-bh-2;
+     rr(c,bx,by,bw,bh,bh/2);c.fillStyle=tag==='extra'?'#1f7a3d':'#b4531a';c.fill();c.lineWidth=1.2;c.strokeStyle='#fff';c.stroke();tx(c,lab,bx+bw/2,by+bh/2+.5,8*sc,'#fff',900)}}
    if(t.sold){c.fillStyle='rgba(255,255,255,.6)';framePath(c,f,X,R.y,TW,TH);c.fill();rr(c,X+TW/2-34,R.y+ARTH-26,68,28,8);c.fillStyle='#4b5563';c.fill();
     tx(c,'품절',X+TW/2,R.y+ARTH-18,10,'#fff',900);tx(c,'SOLD OUT',X+TW/2,R.y+ARTH-7,8,'#fff',900)}
    else if(!canAfford(t)){c.fillStyle='rgba(255,255,255,.55)';framePath(c,f,X,R.y,TW,TH);c.fill();rr(c,X+TW/2-31,R.y+ARTH-20,62,16,8);c.fillStyle='#a23b2a';c.fill();tx(c,'NOT ENOUGH',X+TW/2,R.y+ARTH-12,8,'#fff',900)}
@@ -810,7 +851,7 @@ const NUDGE={empty:'Nothing yet? Korean yam (ma) is a cousin of our yam.',pull:'
 function mamaText(t,ping){if(!M)return;M.chat=M.chat||[];M.chat.push(t);$('#mtxt').textContent=t;if(ping!==false)SFX.ping();
  const b=$('#mbubble');if(!SV.reduced){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce')}}
 function hintTick(){if(!M||M.relaxed===undefined)return;const t=M.t;M.hints=M.hints||{};
- if(!M.hints.goal&&t>=2.5){M.hints.goal=1;mamaText(M.hello||GOALS[M.n])}
+ if(!M.hints.goal&&t>=2.5&&!(M.ft&&M.tut&&!M.tut.done&&M.tut.step==='learn')){M.hints.goal=1;mamaText(M.hello||GOALS[M.n])}
  const marks=M.relaxed?[25,50]:[M.dur*.3,M.dur*.65];
  marks.forEach((m,i)=>{if(!M.hints['n'+i]&&t>=m){M.hints['n'+i]=1;const v=verdict(profile(M.basket.map(b=>b.id)));mamaText(NUDGE[v.code]||NUDGE.ok)}});}
 function chatHistory(){if(!M||M.ended)return;const wasPaused=M.paused;M.paused=true;
@@ -841,8 +882,8 @@ function coach(k){const c=$('#coach');$('#meter').classList.remove('glow','ring'
  if(k==='cook')$('#b-cook').classList.add('ring');}
 /* one step at a time: learn (open a card) → meter → Go cook */
 function tut(ev){if(!M||!M.tut||M.tut.done)return;const s=M.tut;clearTimeout(M.tutT);
- const go=k=>{s.step=k;coach(k);if(k==='meter')M.tutT=setTimeout(()=>tut('timer'),9000);if(k==='cook')M.tutT=setTimeout(()=>tut('timer'),9000)};
- if(ev==='done'){s.done=true;coach(null);return}
+ const go=k=>{s.step=k;coach(k);if(k==='meter'){$('#s-market').classList.remove('tutfirst');if(M&&M.ft)setTimeout(()=>{if(M&&M.tut===s&&!M.ended)ajm('어서오세요! Welcome!')},1500)}if(k==='meter')M.tutT=setTimeout(()=>tut('timer'),9000);if(k==='cook')M.tutT=setTimeout(()=>tut('timer'),9000)};
+ if(ev==='done'){s.done=true;coach(null);$('#s-market').classList.remove('tutfirst');return}
  if(s.step==='learn'&&(ev==='info'||ev==='buy'))go('meter');
  else if(s.step==='meter'&&((ev==='buy'&&M.basket.length>=2)||ev==='timer'))go('cook');
  else if(s.step==='cook'&&ev==='timer'){s.done=true;coach(null)}
@@ -899,7 +940,7 @@ const DYK={
  fufu:[0,'Packaged fufu flour can be cassava, plantain, yam, or a mix. Read the bag!']};
 function pickDYK(ids){const u=[...new Set(ids)].filter(i=>DYK[i]);if(!u.length)return DYK.puna[1];const pri=u.filter(i=>DYK[i][0]);const pool=pri.length?pri:u;return DYK[pool[Math.floor(Math.random()*pool.length)]][1];}
 
-$('#coachx').onclick=()=>{if(M&&M.tut)M.tut.done=true;coach(null)};
+$('#coachx').onclick=()=>{if(M&&M.tut)M.tut.done=true;coach(null);$('#s-market').classList.remove('tutfirst')};
 $('#mbubble').onclick=chatHistory;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curScreen==='s-market')pause();if(curScreen==='s-cook'&&CK&&!CK.done&&!CK.paused)cookPause();}});
 function onResize(){if(curScreen==='s-market'&&M&&!M.ended&&M.W){layoutMarket(false);drawMarket()}if(curScreen==='s-cook'&&CK&&!CK.done)sizeCook();}
@@ -1032,7 +1073,8 @@ function goMom(){showAllSents();show('s-mom');const R=RES;
  ['#saysub','#tip','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
  const reveal=()=>{if(curScreen!=='s-mom')return;faceCanvas($('#momface'),R.react);$('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+LINES[R.react];$('#saysub').textContent=R.sub;
   $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;rememberMama(R);
-  const next=SV.mamaLesson;if(next) $('#tip').innerHTML+=`<br><br><b>${next.market?'So the next market:':'Next time you cook:'}</b> ${next.say}`;
+  const next=SV.mamaLesson;if(next) $('#tip').innerHTML+=`<span class="nm"><b>${next.market?'Next market:':'Next time:'}</b> ${next.brief||next.say}</span>`;
+  if(!SV.seenMemory){SV.seenMemory=1;persist();$('#tip').innerHTML+='<span class="nmnote">💡 New: Mama remembers your pot. Look for the green <b>EXTRA</b> and orange <b>SCARCE</b> tags on the stalls.</span>'}
   say(LINES[R.react]+' '+R.tip);if(R.react===4)SFX.chime();else if(R.react===1)SFX.sad();results();
   };
  reveal();}
@@ -1142,11 +1184,12 @@ $('#b-menu').onclick=()=>{if(curScreen==='s-market'&&M&&!M.ended){if(!M.paused)p
 /* read-only hook used by the automated browser test */
 window.FUFU={state:()=>({screen:curScreen,level:M&&M.n,basket:M?M.basket.map(b=>b.id):[],wallet:M?wTotal(M.wallet):0,ended:!!(M&&M.ended),t:M&&M.t,res:RES&&{react:RES.react,stars:RES.stars,score:RES.score,S:RES.S}}),
  tiles:()=>{if(!M)return[];const r=mcv.getBoundingClientRect(),out=[];for(const l of M.lanes)for(const t of l.tiles){const R=tileRect(l,t),cx=R.x+TW/2,cy=R.y+TH/2;
-  if(cx>l.x+20&&cx<l.x+l.w-20&&cy>l.y&&cy<l.y+l.h)out.push({id:t.id,gold:t.gold,sold:!!t.sold,lunch:lunchOn(l),x:r.left+cx*M.k,y:r.top+cy*M.k})}return out},
+  if(cx>l.x+20&&cx<l.x+l.w-20&&cy>l.y&&cy<l.y+l.h)out.push({id:t.id,gold:t.gold,sold:!!t.sold,tag:M.scar.has(t.id)?'scarce':M.fav.has(t.id)?'extra':'',lunch:lunchOn(l),x:r.left+cx*M.k,y:r.top+cy*M.k})}return out},
  nextBeat:()=>{if(!CK||CK.done)return null;const b=CK.beats.find(x=>x.j===null);return b?b.t-now():null},cook:()=>CK&&{round:CK.round,done:CK.done},info:()=>!!(M&&M.info),scale:()=>M?M.k:1,slow:()=>M&&M.slow,meter:()=>$('#verdict').textContent,combo:()=>$('#combo').textContent,mama:()=>$('#mtxt').textContent,coach:()=>$('#coach').classList.contains('on')?$('#coachtxt').textContent:'',
  ajm:()=>$('#ajm').classList.contains('on')?$('#ajmtxt').textContent+' | '+$('#ajmnote').textContent:'',svc:v=>{SVC_FORCE=v},water:()=>!$('#water').hidden,dyk:()=>$('#dyk').textContent,
  evalBasket:(ids,S,water)=>{const keep=M;M={basket:ids.map(id=>({id})),S,water};const r=evaluate();M=keep;return {react:r.react,H:+r.H.toFixed(2),lines:r.lines,sub:r.sub,tip:r.tip,lesson:r.lesson}},
  setMama:(r)=>{rememberMama(r);return SV.mamaLesson},
+ mom:(ids,S,water,first)=>{if(!M)return false;if(first)delete SV.seenMemory;M.basket=ids.map(id=>({id}));M.S=S;M.water=water;RES=evaluate();goMom();return true},
  market:(n)=>LEVELS[n].lanes.map(c=>({name:c.name,base:Object.assign({},c.pool),tuned:tunePool(c.pool,SV.mamaLesson)}))};
 goTitle();
 })();
