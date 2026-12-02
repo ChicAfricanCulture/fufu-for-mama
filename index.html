@@ -485,6 +485,57 @@ const LEVELS={
 };
 const GOLDF=1.28;
 
+/* What Mama just tasted changes the NEXT market. Weights only; a level never gains a new ingredient. */
+const MAMA_NEXT={
+ empty:{market:true,scarce:[],more:['ma','potstarch','cassava'],say:'The pot was empty. Today Korean yam and potato starch will come by often. Start with those two.'},
+ diff:{market:true,scarce:['garri','semolina','wheat'],more:['cassava','puna','fufu','ma'],say:'That was a different swallow. Garri, semolina and wheat flour will be scarce. Look for cassava or yam.'},
+ bean:{market:true,scarce:['bean'],more:['ma','cassava','potstarch'],say:'Bean flour is for moin moin. Today there will be less of it, and more yam.'},
+ water:{market:false,scarce:[],more:[],say:'The stalls are the same. This time, add the water a little at a time.'},
+ beat:{market:false,scarce:[],more:[],say:'The stalls are the same. This time, pound on a steady beat.'},
+ tteok:{market:true,scarce:['tteok'],more:['potstarch','ma','cassava'],say:'Tteok set firm last time, so there will be less of it, and more real starch.'},
+ glue:{market:true,scarce:['tapioca'],more:['puna','cassava','ma','plantain'],say:'Last time the pot was gluey, so tapioca will be scarce. Yam and cassava will come by more, to give it body.'},
+ sweet:{market:true,scarce:['sweetpot'],more:['ma','potstarch','cassava'],say:'Last time it was too sweet, so sweet potato will be scarce.'},
+ jelly:{market:true,scarce:['kudzu'],more:['ma','toran','puna','cassava'],say:'Kudzu made it wobble, so there will be less kudzu and more yam or taro.'},
+ chewy:{market:true,scarce:['glutinous'],more:['ma','potstarch','puna','cassava'],say:'Rice flour made it chewy, so there will be less of it and more yam or potato starch.'},
+ potato:{market:true,scarce:['potato'],more:['potstarch','ma'],say:'Plain potato would not pull, so there will be less potato and more potato starch.'},
+ mono:{market:true,scarce:[],more:[],say:''},
+ enough:{market:true,scarce:[],more:['potstarch','ma','sweetpot'],say:'There was not enough to fill the pot. The cheaper good starches will come by more.'},
+ pull:{market:true,scarce:[],more:['potstarch','puna','cassava','ma','glutinous'],say:'Last time it snapped instead of pulling, so potato starch, yam and cassava will come by more today.'},
+ taste:{market:true,scarce:[],more:['ma','toran','puna','cassava','plantain'],say:'Last time the taste was plain, so yam, taro and cassava will come by more.'},
+ blend:{market:true,scarce:[],more:['potstarch','plantain','cassava','ma','toran'],say:'One thing alone was flat. A second starch will come by more, so you can blend.'},
+ loved:{market:true,scarce:[],more:[],say:'You listened. The stall kept a little extra of what you chose.'},
+ close:{market:true,scarce:[],more:['ma','potstarch','cassava','puna'],say:'Close. A little more yam or starch today, so you can finish it.'}
+};
+function rememberMama(R){
+ const spec=MAMA_NEXT[R.lesson]||MAMA_NEXT.close;
+ const scarce=(spec.scarce||[]).slice(), more=(spec.more||[]).slice();
+ let say=spec.say;
+ if(R.lesson==='mono'&&R.top&&ING[R.top]){
+  scarce.push(R.top);
+  more.push(...['potstarch','cassava','ma','plantain','puna'].filter(i=>i!==R.top));
+  say=`All ${ING[R.top].name} last time. Today that one will be harder to find, and another starch will come by more. Fufu is often a blend.`;
+ }
+ if(R.lesson==='loved'){
+  const names=[];
+  for(const id of [...new Set(R.ids||[])]) if(ING[id]&&(ING[id].tier==='gold'||ING[id].tier==='good')&&names.length<3){more.push(id);names.push(ING[id].name)}
+  if(names.length) say=`You listened. Today the stall kept a little extra ${names.join(', ')}.`;
+ }
+ SV.mamaLesson={code:R.lesson,say,scarce,more,market:spec.market!==false};
+ persist();
+}
+function tunePool(pool, lesson){
+ const out=Object.assign({}, pool);
+ if(!lesson||lesson.market===false) return out;
+ for(const id of lesson.scarce||[]) if(out[id]) out[id]=Math.max(.15, out[id]*.22);
+ for(const id of lesson.more||[]) if(out[id]) out[id]=out[id]*2.6;
+ return out;
+}
+function lessonHits(L, lesson){
+ if(!lesson||lesson.market===false) return false;
+ const ids=[...(lesson.scarce||[]), ...(lesson.more||[])];
+ return L.lanes.some(c=>ids.some(id=>c.pool[id]));
+}
+
 /* ================= UI HELPERS ================= */
 let curScreen='s-title';
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));curScreen=id;$('#'+id).scrollTop=0;}
@@ -513,7 +564,7 @@ function lockCard(n){modal(`<h2>🔒 Level ${n} · ${LEVELS[n].title}</h2><p><b>
  <div class="row"><button class="alt grow" id="lk-x">OK</button><button class="gold grow" id="lk-go">Play Level ${n-1}</button></div>`,b=>{b.querySelector('#lk-x').onclick=closeModal;b.querySelector('#lk-go').onclick=()=>{closeModal();levelCard(n-1)}});}
 function levelCard(n){const lv=LEVELS[n];
  const card=lv.card.replace(/₩([\d,]+)/g,(m,v)=>wonU(+v.replace(/,/g,'')));
- modal(`<h2>Level ${n} · ${lv.title}</h2><p>${card}</p>${n===1?`<p class="gloss">${GLOSS}</p><p class="muted" style="font-size:.9rem">💱 ${WON_NOTE}</p>`:''}${SV.relaxed?'<p class="pill">Relaxed mode: no clock</p>':'<p class="muted">Mama\'s texts are your clock. When she arrives, you cook.</p>'}
+ modal(`<h2>Level ${n} · ${lv.title}</h2><p>${card}</p>${SV.mamaLesson?`<p class="tip"><b>Mama remembers:</b> ${SV.mamaLesson.say}</p>`:''}${n===1?`<p class="gloss">${GLOSS}</p><p class="muted" style="font-size:.9rem">💱 ${WON_NOTE}</p>`:''}${SV.relaxed?'<p class="pill">Relaxed mode: no clock</p>':'<p class="muted">Mama\'s texts are your clock. When she arrives, you cook.</p>'}
  <div class="row"><button class="alt grow" id="mc-x">Back</button><button class="gold grow" id="mc-go">Start</button></div>`,b=>{b.querySelector('#mc-x').onclick=closeModal;b.querySelector('#mc-go').onclick=()=>{closeModal();startLevel(n)}});}
 
 /* ================= WALLET MATH (Korean won notes and coins) ================= */
@@ -528,11 +579,15 @@ function addMoney(w,amt){for(const d of DEN){while(amt>=d){w[d]=(w[d]||0)+1;amt-
 /* ================= MARKET ================= */
 let M=null,raf=0;
 const mcv=$('#mcv'),mctx=mcv.getContext('2d');
-function startLevel(n){stopAll();const L=LEVELS[n];
- M={n,L,relaxed:!!SV.relaxed,wallet:Object.assign({},L.wallet),basket:[],t:0,dur:L.time,lanes:[],seen:{},goldT:-99,goldN:0,stage:-1,ended:false,paused:false,flyers:[],last:0,focusKey:'',uid:0,slow:1,chat:[],hints:{},fired:{},info:null,tut:n===1?{step:'learn'}:null,svc:false,said:{}};
+function startLevel(n){stopAll();const base=LEVELS[n];
+ const lesson=SV.mamaLesson||null;
+ const hits=lessonHits(base, lesson);
+ const L=Object.assign({}, base, {lanes:base.lanes.map(c=>Object.assign({}, c, {pool:tunePool(c.pool, lesson)}))});
+ const hello=lesson?(hits||lesson.market===false?lesson.say:lesson.say+' This market doesn\'t sell that one, so take the closest cousin you see.'):'';
+ M={n,L,relaxed:!!SV.relaxed,wallet:Object.assign({},L.wallet),basket:[],t:0,dur:L.time,lanes:[],seen:{},goldT:-99,goldN:0,stage:-1,ended:false,paused:false,flyers:[],last:0,focusKey:'',uid:0,slow:1,chat:[],hints:{},fired:{},info:null,tut:n===1?{step:'learn'}:null,svc:false,said:{},hello};
  show('s-market');faceCanvas($('#mface'),0);renderBasket();renderMeter();coach(n===1?'learn':null);$('#combo').className='combo';$('#ajm').className='ajm';ajmFace();
  requestAnimationFrame(()=>{if(!M||M.n!==n)return;layoutMarket(true);renderWallet();setStage(0);
-  toast(n===1?'Tap a tile to learn about it.':n===2?'Some stalls sell out (품절). Wait for the next one.':'Dry goods closes for lunch now and then (점심시간).',4500);
+  toast(hello?'Mama changed what the stalls are selling today.':n===1?'Tap a tile to learn about it.':n===2?'Some stalls sell out (품절). Wait for the next one.':'Dry goods closes for lunch now and then (점심시간).', hello?5200:4500);
   setTimeout(()=>{if(M&&M.n===n&&!M.ended)ajm('어서오세요! Welcome!')},900);
   ambStart();M.last=now();loop();});}
 function layoutMarket(fill){if(!M)return;const r=mcv.getBoundingClientRect(),d=DPR();const W0=Math.max(200,r.width),H0=Math.max(160,r.height);const LH=TH+24,cfg=M.L.lanes;
@@ -755,7 +810,7 @@ const NUDGE={empty:'Nothing yet? Korean yam (ma) is a cousin of our yam.',pull:'
 function mamaText(t,ping){if(!M)return;M.chat=M.chat||[];M.chat.push(t);$('#mtxt').textContent=t;if(ping!==false)SFX.ping();
  const b=$('#mbubble');if(!SV.reduced){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce')}}
 function hintTick(){if(!M||M.relaxed===undefined)return;const t=M.t;M.hints=M.hints||{};
- if(!M.hints.goal&&t>=2.5){M.hints.goal=1;mamaText(GOALS[M.n])}
+ if(!M.hints.goal&&t>=2.5){M.hints.goal=1;mamaText(M.hello||GOALS[M.n])}
  const marks=M.relaxed?[25,50]:[M.dur*.3,M.dur*.65];
  marks.forEach((m,i)=>{if(!M.hints['n'+i]&&t>=m){M.hints['n'+i]=1;const v=verdict(profile(M.basket.map(b=>b.id)));mamaText(NUDGE[v.code]||NUDGE.ok)}});}
 function chatHistory(){if(!M||M.ended)return;const wasPaused=M.paused;M.paused=true;
@@ -918,7 +973,7 @@ $('#b-auto').onclick=()=>{if(!CK)return;CK.auto=!CK.auto;$('#b-auto').classList.
    Ingredients decide pull + taste; cooking decides smoothness. Duplicates count less each time
    (1, 1/2, 1/4…), and a blend of two or three good starches earns a bonus, so balance beats stacking gold. */
 function evaluate(){const B=M.basket.map(b=>b.id),S=M.S===undefined?1:M.S,water=M.water||'slow';const wOK=water==='all'?0:1,Ck=clamp(.55*S+.45*wOK,0,1);const R={S:Ck,rhythm:S,water,empty:!B.length,ids:B};
- if(!B.length){Object.assign(R,{H:0,S:0,react:1,P:0,T:0,lines:['The pot is empty. Just hot water and hope.'],sub:'She hugs you anyway. "Come. Tomorrow we go to the market together."',tip:'Even a regular Korean market sells potato starch and Korean yam (ma). Together they make a decent swallow.'});return R}
+ if(!B.length){Object.assign(R,{H:0,S:0,react:1,P:0,T:0,lesson:'empty',lines:['The pot is empty. Just hot water and hope.'],sub:'She hugs you anyway. "Come. Tomorrow we go to the market together."',tip:'Even a regular Korean market sells potato starch and Korean yam (ma). Together they make a decent swallow.'});return R}
  const pr=profile(B);const {W,P,T,Sm,sweet,gluey,tteok,beany,jelly,chewy,pot,distinct,enough,top,mono,domDiff}=pr;
  const bal=distinct>=3?.18:distinct>=2?.12:0;R.Sm=Sm;
  let Q=clamp(((P/3)*.5+(T/3)*.5)*enough*.85+bal-(mono?.08:0),0,1);if(domDiff)Q=Math.max(Q,.7*enough);
@@ -938,27 +993,27 @@ function evaluate(){const B=M.basket.map(b=>b.id),S=M.S===undefined?1:M.S,water=
  else if(sweet>.34)L.push('But it\'s sweet? What did you put in?');
  else if(!domDiff)L.push(T>=2.4?'It tastes like home.':T>=1.5?'The taste is close, a little plain.':'The taste is off.');
  if(W<1.5)L.push('And… there isn\'t much of it.');
- let sub='',tip='';
- if(domDiff){sub=domDiff==='garri'?'"Eba! It\'s not fufu, but eba I will eat."':domDiff==='semolina'?'"Semo! Not fufu, but I won\'t complain."':'"Wheat meal! Not fufu, but it\'s a real swallow."';
+ let sub='',tip='',lesson='close';
+ if(domDiff){lesson='diff';sub=domDiff==='garri'?'"Eba! It\'s not fufu, but eba I will eat."':domDiff==='semolina'?'"Semo! Not fufu, but I won\'t complain."':'"Wheat meal! Not fufu, but it\'s a real swallow."';
   tip='Eba, semo and wheat meal are real swallows, but fufu is its own thing: in much of Nigeria it means soaked, fermented cassava. Pounded yam (iyan) is another favorite.';}
- else if(beany>0)tip='Bean flour is for moin moin and akara, my child, not swallow. Keep it for breakfast.';
- else if(!wOK)tip='Add the water a little at a time and keep turning, my child. All at once, it goes soggy and lumpy.';
- else if(S<.5)tip='Find a steady beat when you pound. Steady hands make smooth fufu.';
- else if(tteok>=.4)tip='Tteok is pounded too, but it sets firm and chewy. Fufu has to stay soft enough to swallow.';
- else if(gluey>=.5)tip='Tapioca starch is cassava, yes, but only the starch. Alone it goes gummy. Mix it with something that has body, like yam.';
- else if(sweet>.34)tip='Sweet potato is lovely roasted, but it makes fufu sweet. Use just a little.';
- else if(jelly>=.5)tip='Kudzu starch makes lovely jelly. For fufu, blend it with a yam or taro.';
- else if(chewy>=.5)tip='Glutinous rice flour stretches well, but alone it is chewy like mochi. Blend it with yam or potato starch.';
- else if(pot>=.5)tip='Plain potato won\'t pull. Abroad, cooks mix potato flakes with potato starch for the stretch.';
- else if(mono)tip=`All ${ING[top].name.toLowerCase()}! Good choice, but you spent everything on one thing. Fufu is often a blend, like cassava with plantain, and a blend stretches your money too.`;
- else if(enough<1)tip='One little pot won\'t feed us both. Bring enough to fill the mortar.';
- else if(P<1.7)tip='Fufu needs starch that pulls. Potato starch or Korean yam (ma) would help.';
- else if(T<1.5)tip='Add a real tuber for flavor. Korean yam (ma) or taro (toran) is close to home.';
- else if(distinct<2)tip='Many cooks blend: cassava with plantain, or potato flakes with potato starch. One thing alone is flat.';
- else if(react===4)tip='You listened! Next time make egusi or okra soup to go with it, and I\'ll stay a whole month.';
+ else if(beany>0){lesson='bean';tip='Bean flour is for moin moin and akara, my child, not swallow. Keep it for breakfast.';}
+ else if(!wOK){lesson='water';tip='Add the water a little at a time and keep turning, my child. All at once, it goes soggy and lumpy.';}
+ else if(S<.5){lesson='beat';tip='Find a steady beat when you pound. Steady hands make smooth fufu.';}
+ else if(tteok>=.4){lesson='tteok';tip='Tteok is pounded too, but it sets firm and chewy. Fufu has to stay soft enough to swallow.';}
+ else if(gluey>=.5){lesson='glue';tip='Tapioca starch is cassava, yes, but only the starch. Alone it goes gummy. Mix it with something that has body, like yam.';}
+ else if(sweet>.34){lesson='sweet';tip='Sweet potato is lovely roasted, but it makes fufu sweet. Use just a little.';}
+ else if(jelly>=.5){lesson='jelly';tip='Kudzu starch makes lovely jelly. For fufu, blend it with a yam or taro.';}
+ else if(chewy>=.5){lesson='chewy';tip='Glutinous rice flour stretches well, but alone it is chewy like mochi. Blend it with yam or potato starch.';}
+ else if(pot>=.5){lesson='potato';tip='Plain potato won\'t pull. Abroad, cooks mix potato flakes with potato starch for the stretch.';}
+ else if(mono){lesson='mono';tip=`All ${ING[top].name.toLowerCase()}! Good choice, but you spent everything on one thing. Fufu is often a blend, like cassava with plantain, and a blend stretches your money too.`;}
+ else if(enough<1){lesson='enough';tip='One little pot won\'t feed us both. Bring enough to fill the mortar.';}
+ else if(P<1.7){lesson='pull';tip='Fufu needs starch that pulls. Potato starch or Korean yam (ma) would help.';}
+ else if(T<1.5){lesson='taste';tip='Add a real tuber for flavor. Korean yam (ma) or taro (toran) is close to home.';}
+ else if(distinct<2){lesson='blend';tip='Many cooks blend: cassava with plantain, or potato flakes with potato starch. One thing alone is flat.';}
+ else if(react===4){lesson='loved';tip='You listened! Next time make egusi or okra soup to go with it, and I\'ll stay a whole month.';}
  else tip='Good choices. Steady pounding and a blend of tubers and starch will get you all the way.';
  if(!sub)sub=react===1?'(She sits quietly for a long moment, then pats your hand.)':react===2?'She tears a piece, squeezes it, tilts her head.':react===3?'She smiles and takes a second bite.':'She closes her eyes after the first bite. ⭐';
- Object.assign(R,{H,react,P,T,Q,W,distinct,lines:L,sub,tip,domDiff});return R;}
+ Object.assign(R,{H,react,P,T,Q,W,distinct,top,lines:L,sub,tip,domDiff,lesson});return R;}
 
 /* ================= TASTE / MAMA / RESULTS ================= */
 let RES=null;const LINES=['','Ah. My child.','So-so.','Good try, my child.','Yes, my child, you listened.'];
@@ -976,7 +1031,9 @@ function drawPlate(cv){const d=DPR();if(!cv._w){cv._w=300;cv._h=190;cv.style.wid
 function goMom(){showAllSents();show('s-mom');const R=RES;
  ['#saysub','#tip','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
  const reveal=()=>{if(curScreen!=='s-mom')return;faceCanvas($('#momface'),R.react);$('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+LINES[R.react];$('#saysub').textContent=R.sub;
-  $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;say(LINES[R.react]+' '+R.tip);if(R.react===4)SFX.chime();else if(R.react===1)SFX.sad();results();
+  $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;rememberMama(R);
+  const next=SV.mamaLesson;if(next) $('#tip').innerHTML+=`<br><br><b>${next.market?'So the next market:':'Next time you cook:'}</b> ${next.say}`;
+  say(LINES[R.react]+' '+R.tip);if(R.react===4)SFX.chime();else if(R.react===1)SFX.sad();results();
   };
  reveal();}
 function results(){const R=RES,n=M.n;const stars=1+(R.react>=3?1:0)+(R.react===4?1:0);R.dyk=pickDYK(R.ids);$('#dyk').innerHTML=`💡 <b>Did you know?</b> ${R.dyk}`;
@@ -1088,7 +1145,9 @@ window.FUFU={state:()=>({screen:curScreen,level:M&&M.n,basket:M?M.basket.map(b=>
   if(cx>l.x+20&&cx<l.x+l.w-20&&cy>l.y&&cy<l.y+l.h)out.push({id:t.id,gold:t.gold,sold:!!t.sold,lunch:lunchOn(l),x:r.left+cx*M.k,y:r.top+cy*M.k})}return out},
  nextBeat:()=>{if(!CK||CK.done)return null;const b=CK.beats.find(x=>x.j===null);return b?b.t-now():null},cook:()=>CK&&{round:CK.round,done:CK.done},info:()=>!!(M&&M.info),scale:()=>M?M.k:1,slow:()=>M&&M.slow,meter:()=>$('#verdict').textContent,combo:()=>$('#combo').textContent,mama:()=>$('#mtxt').textContent,coach:()=>$('#coach').classList.contains('on')?$('#coachtxt').textContent:'',
  ajm:()=>$('#ajm').classList.contains('on')?$('#ajmtxt').textContent+' | '+$('#ajmnote').textContent:'',svc:v=>{SVC_FORCE=v},water:()=>!$('#water').hidden,dyk:()=>$('#dyk').textContent,
- evalBasket:(ids,S,water)=>{const keep=M;M={basket:ids.map(id=>({id})),S,water};const r=evaluate();M=keep;return {react:r.react,H:+r.H.toFixed(2),lines:r.lines,sub:r.sub,tip:r.tip}}};
+ evalBasket:(ids,S,water)=>{const keep=M;M={basket:ids.map(id=>({id})),S,water};const r=evaluate();M=keep;return {react:r.react,H:+r.H.toFixed(2),lines:r.lines,sub:r.sub,tip:r.tip,lesson:r.lesson}},
+ setMama:(r)=>{rememberMama(r);return SV.mamaLesson},
+ market:(n)=>LEVELS[n].lanes.map(c=>({name:c.name,base:Object.assign({},c.pool),tuned:tunePool(c.pool,SV.mamaLesson)}))};
 goTitle();
 })();
 </script>
