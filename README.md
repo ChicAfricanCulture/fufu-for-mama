@@ -20,7 +20,8 @@ Open `index.html` in any modern browser, on a phone or a computer. It's one file
 4. **Mama's texts are the clock:** baggage claim → taxi → "Five minutes, my child." → she's at the door. Tap **Go cook** when you're ready, or cook when she arrives.
 5. **Cook.** **Pound** (tap on the beat), **Add water** (choose a little at a time, or all at once), then **Turn** (tap on the beat). The timing is forgiving. The water choice and a steady beat make it smooth.
 6. **Taste test.** You get sentences, not stat bars. Your ingredients decide the *pull* (stretch) and the *taste*, and they matter most. Your technique and the ingredients' own texture decide the *smoothness*.
-7. **Serve Mama.** She has four reactions, and every one comes with a gentle, accurate tip:
+7. **Make the soup (v1.7).** Fufu is never eaten alone. Pick egusi or okra, then choose the body, the depth, the greens and the heat from the same market, and stir three times. Mama names your soup and tells you how it compares to home. It never changes your stars, and you can skip it or turn it off in Settings.
+8. **Serve Mama.** She has four reactions, and every one comes with a gentle, accurate tip:
    1. A long silence. "Ah. My child."
    2. "So-so."
    3. A smile. "Good try, my child."
@@ -103,6 +104,8 @@ Changes from an outside playtest, approved by Ivy.
 
 - `index.html` at the root with relative paths only, so it works on GitHub Pages, itch.io (zip with `index.html` at the root) and GamePix.
 - All art is flat vector, drawn in canvas code. Fonts use the system stack.
+- Everything about a destination, including the soup step (`COUNTRY.soup`), lives in one block per country (`KOREA`). A new country adds a block and any new icons.
+- See `CHANGELOG.md` for what changed in each version.
 - `window.FUFU` is a small read-only hook used by automated browser tests.
 
 ## Credits

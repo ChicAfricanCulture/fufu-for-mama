@@ -1,0 +1,87 @@
+# Fufu for Mama: what's new
+
+Plain words, for players. Newest first.
+
+## Next GamePix bundle
+
+GamePix has v1.5 (it is in review). When v1.6 and v1.7 go up together, this is everything players will see that is new since v1.5:
+
+- **A soup step (v1.7).** After you make the fufu, you help Mama make a soup to go with it. Pick egusi or okra, then choose what gives it body, deep flavor, greens and heat from the Korean market. Nothing is scored, and nothing is wrong. Mama explains each choice. You can skip it any time, or turn it off in Settings.
+- **Mama's reaction now includes the soup.** The result screen shows the soup you made and a line from Mama. Her face and your stars still depend on the fufu only.
+- **A new Soups page in the Recipe book (v1.7).** Two soups and 15 soup ingredients to unlock.
+- **Mama's closing tip changed (v1.7).** When she gives you a star, she now asks you to try both soups.
+- **Korea is now a template (v1.6).** The market, prices, helper and facts are built so new countries can be added. The game plays the same.
+- **Wide screens (v1.6).** On a computer or a wide frame, the market sits on the left and your basket, meter and Mama sit on the right. Cooking and the result screen use the width too.
+- **Better feel (v1.6).** The pound has a thump that matches your timing. Buying makes a coin sound. Mama's face pops when she is happy and shakes when she is not. Phones buzz a little on taps. Sound and vibration respect Mute and a new Vibration switch in Settings.
+- **A Recipe book (v1.6).** Ingredients, swallows, Mama's tips and Korean market notes unlock as you play. A "NEW" dot shows what you just found.
+- **24 food facts from the market ajumma (v1.6).** About Korean ma, potato starch, rice cakes, noodles, markets and more. Ivy has checked every one of them, and they are verified.
+
+## v1.7: the soup step (Dec 2, 2026)
+
+Not uploaded anywhere yet. Waiting for Ivy to check the soup facts.
+
+- After the taste test, a button now says **Now the soup**. Mama says, "Fufu is never eaten alone, my child."
+- Choose **egusi soup** or **okra soup**.
+- Four quick choices, three each, about 30 to 60 seconds in all:
+  - **The body:** pumpkin seeds, perilla seed powder or potato starch for egusi. Okra, Korean mallow (aeuk) or grated Korean yam (ma) for the okra "draw".
+  - **The depth:** dried anchovies, doenjang or beef.
+  - **The greens:** spinach, Korean pumpkin leaves or perilla leaves.
+  - **The heat:** cheongyang chili, gochugaru or mild.
+- Each pick drops into the pot. Mama tells you what it is and how it compares to home. Then you tap the pot to stir three times.
+- Mama tastes the soup and names it. For example, "Aeuk okra soup with doenjang". She says how close it is to the soup at home, and sometimes tells you about a real Korean dish it echoes.
+- Your own fufu sits next to the soup on the plate. The soup never changes your stars, your score or Mama's face.
+- **Make it different** lets you remake the soup. **Skip the soup** sends you straight to Mama. **Settings → Soup step** turns it off.
+- New **Soups** page in the Recipe book.
+- Works on phones, wide screens and short frames. All the soup content lives in one block for Korea, so a new country adds its own soup choices.
+- Mama's tip after a star now says to try both soups, since the game now has them.
+
+## v1.6: Korea upgrades (Dec 2, 2026, commit f980af7)
+
+- Korea is built as a template: market, money, helper, ingredients, facts, levels, tips and Mama's memory live in one block.
+- Landscape layout for wide frames.
+- Scaled pound thump, coin sound when you buy, Mama's face pops or shakes, vibration on phones, with a Settings switch.
+- Recipe book with ingredients, swallows, Mama's tips and Korean market notes. Progress and NEW dots are saved on your device.
+- 24 ajumma food facts tied to the stalls, rotating so you don't hear the same one twice in a row. Checked and verified by Ivy.
+
+## v1.5: small fixes (Dec 2, 2026, commit bab336c)
+
+- **Result screen fits short frames.** In short windows, Mama's face gets smaller and sits beside her words. Her tip and one "Next market" line stay in view, and Try again / Next level stays at the bottom.
+- **EXTRA and SCARCE tags.** Stalls Mama's memory favors get a green EXTRA tag. Scarce ones get an orange SCARCE tag.
+- **A simpler first opening.** On your very first visit to Level 1, you get one prompt first: tap a tile. The meter, trip bar, ajumma greeting and Mama's goal appear after your first action. A one-time note on the first result explains that Mama remembers your pot.
+
+## v1.4: Mama remembers (Dec 2, 2026, commit 0841960)
+
+- What Mama tasted last changes the next market. If the fufu was gluey, tapioca gets scarce, and yam and cassava come by more.
+- If a mistake was in the pounding or the water, the stalls stay the same, and Mama says so.
+
+## v1.3 (Nov 25, 2026, commits 3b05bf9 and 93fa589)
+
+- **First tap = learn.** The first time you tap an ingredient, its card opens with a Buy button. After that, one tap buys it.
+- **Simpler Level 1 tutorial,** one step at a time.
+- **Forgiving cooking.** Wider timing windows, and a new Add water step: a little at a time makes smooth fufu, all at once makes it soggy.
+- **Mama's patience bonus** replaces the time bonus.
+- **Faster to Mama's face.** Taste test lines appear quickly, and you can tap to show them all.
+- **Did you know?** One fact about something you bought, on the result screen and the share card.
+- **The market ajumma** greets you, comments on some choices, and sometimes gives a free extra (서비스).
+- **Sold out and lunch break.** Some tiles are 품절 (sold out), and in Level 3 the Dry Goods stall closes for 점심시간.
+- Clearer words for "swallow" and iyan (pounded yam) and a new title line about what "fufu" means in your house.
+- Levels 2 and 3 unlock at 2 stars on the one before.
+
+## v1.2 (Nov 25, 2026, commit 2de73a5)
+
+- Share your result (phone share sheet, X, Facebook, copy link, download).
+- Rough US dollar hints next to Korean won prices.
+- Mama's head wrap (gele) fits better.
+- Cleaner tiles: the info badge moved so it doesn't cover the picture, and the garri and semo labels are readable.
+
+## v1.1 (Nov 25, 2026, commit 2c84ed8)
+
+- Ingredient info cards (press and hold, or tap the badge).
+- A basket meter with live Pull, Smooth and Taste, and a one-line verdict.
+- Mama's hint texts while you shop.
+- Combo pop-ups for good pairs and gentle warnings.
+- A Level 1 tutorial.
+
+## v1 (Nov 25, 2026, commit f7fa3d6)
+
+- First release. Shop a Korean market for Nigerian fufu, cook it with a rhythm game, and see Mama's face. Three levels, stars, a result card and Mama's faces to collect.

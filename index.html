@@ -227,6 +227,69 @@ button.bigbuy{font-size:1.15rem;min-height:56px}
 .dyk{background:#fff7d1;border-left:5px solid #e0a800;border-radius:12px;padding:10px 12px;font-size:.96rem;line-height:1.35}.dyk:empty{display:none}
 @media (max-width:400px){#s-title>.center:first-child{margin-top:44px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- v1.7 soup step ---------- */
+#s-soup{background:#f6e7cc;gap:8px;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}
+.sphead{display:flex;padding-right:96px}
+.spwrap{position:relative;flex:0 0 clamp(120px,28%,230px);min-height:110px}
+#scv{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;display:block;background:#f1dbb2;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.spside{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.spask{font-weight:800;font-size:1rem;line-height:1.25;color:#5a2a10}
+.spask small{display:block;font-weight:600;color:var(--muted);font-size:.82rem;margin-top:2px}
+.spcards{display:flex;flex-direction:column;gap:8px}
+.scard{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:#fff;color:var(--ink);box-shadow:0 3px 0 #d9c3a8;border:2px solid #ead7bf;padding:6px 10px;min-height:60px}
+.scard canvas{flex:none;width:46px;height:46px}
+.scard .nm{display:block;font-size:.98rem;line-height:1.2}
+.scard .ko{font-weight:600;color:var(--muted);font-size:.85em;margin-left:4px}
+.scard small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;line-height:1.2;margin-top:1px}
+.scard.picked{border-color:var(--green);background:#e3f4e8}
+.scard:disabled{opacity:1}.scard.off{opacity:.5}
+.spdots{display:flex;gap:5px;justify-content:center}
+.spdots i{width:22px;height:5px;border-radius:3px;background:#e0d2bb}.spdots i.on{background:var(--green)}
+.spbtns{margin-top:auto;flex-wrap:wrap;padding-top:4px;position:sticky;bottom:0;z-index:2;background:linear-gradient(rgba(246,231,204,0),#f6e7cc 30%)}
+#s-soup.tasting .spask{display:none}
+.sptaste .near{margin-top:-2px}
+.spbtns button[hidden]{display:none}
+.sptaste{display:flex;flex-direction:column;gap:6px}
+.sptaste .dish{font-size:1.1rem;font-weight:900;color:var(--brick);line-height:1.2}
+.sptaste ul{margin:0;padding:8px 10px 8px 26px;background:#fff;border-radius:12px;box-shadow:0 2px 0 #ead7bf;font-size:.92rem;line-height:1.3}
+.sptaste li{margin:3px 0;animation:pop .3s ease-out both}
+.reduced .sptaste li{animation:none}
+.sptaste .echo{background:#fff7d1;border-left:5px solid #e0a800;border-radius:12px;padding:7px 10px;font-size:.88rem;line-height:1.3}
+.sptaste .near{font-weight:800;font-size:.9rem;color:#1f6b3a}
+.soupnote{background:#fff2e0;border-left:5px solid #c2703a;border-radius:12px;padding:10px 12px;font-size:.96rem;line-height:1.35}.soupnote:empty{display:none}
+.soupnote .mq{display:block;margin-top:4px;font-size:.9rem;color:#5a2a10}
+body.land #s-soup.on{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,44%,540px);grid-template-rows:auto 1fr;column-gap:14px;row-gap:6px;align-content:start}
+body.land #s-soup .spwrap{grid-column:1;grid-row:1/-1;flex:none;min-height:0}
+body.land #s-soup .sphead{grid-column:2;padding-right:0;margin-top:46px}
+body.land #s-soup .spside{grid-column:2;grid-row:2}
+body.land.big #s-soup .sphead,body.land.big #s-soup .spside{zoom:var(--z,1)}
+@media (max-height:560px){
+ body:not(.land) #s-soup{gap:4px}
+ body:not(.land) .spwrap{flex-basis:84px;min-height:84px}
+ body:not(.land) .scard{min-height:48px;padding:3px 8px}
+ body:not(.land) .scard canvas{width:38px;height:38px}
+ body:not(.land) .spdots{display:none}
+ body:not(.land) .spcards{gap:5px}
+}
+@media (max-height:520px){
+ body.land #s-soup .sphead{margin-top:38px}
+ body.land #s-soup .bubble{min-height:0;padding:3px 8px}
+ body.land #s-soup .bubble .txt{font-size:.82rem}
+ body.land #s-soup .spside{gap:5px}
+ body.land #s-soup .scard{min-height:50px;padding:3px 8px}
+ body.land #s-soup .scard canvas{width:38px;height:38px}
+ body.land #s-soup .scard small{font-size:.74rem}
+ body.land #s-soup .spdots{display:none}
+ body.land #s-soup.tasting .sphead{display:none}
+ body.land #s-soup.tasting .spside{margin-top:40px}
+ body.land #s-soup .spcards{gap:5px}
+ body.land #s-soup .spask{font-size:.92rem}
+ body.land #s-soup .sptaste ul{font-size:.84rem;padding:4px 8px 4px 22px}
+ body.land #s-soup .sptaste .echo{font-size:.8rem;padding:4px 8px}
+ body.land #s-soup .sptaste .dish{font-size:1rem}
+ body.land #s-soup .sptaste{gap:4px}
+ body.land #s-soup .sptaste li{margin:1px 0}
+}
 </style>
 </head>
 <body>
@@ -297,9 +360,23 @@ button.bigbuy{font-size:1.15rem;min-height:56px}
   <div class="row actions"><button id="b-retry" class="alt grow">Try again</button><button id="b-next" class="grow">Next level</button></div>
   <div class="row sharerow"><button id="b-share" class="gold grow">Share card</button><button id="b-home" class="alt grow">Menu</button></div></div>
   <div class="momright"><div class="tip" id="tip"></div>
+  <div class="soupnote" id="soupnote"></div>
   <div class="dyk" id="dyk"></div>
   <div class="card center" id="resbox"></div>
   <div class="missed" id="missed"></div></div>
+ </section>
+
+ <section id="s-soup" class="screen" aria-label="The soup">
+  <div class="sphead"><div class="bubble" id="spbubble"><canvas id="spface" width="36" height="36" aria-hidden="true"></canvas>
+   <div class="grow"><div class="who">Mama</div><div class="txt" id="sptxt" aria-live="polite"></div></div></div></div>
+  <div class="spwrap"><canvas id="scv" aria-label="The soup pot. Tap it to stir when Mama asks."></canvas></div>
+  <div class="spside">
+   <div class="spask" id="spask" aria-live="polite"></div>
+   <div class="spcards" id="spcards"></div>
+   <div class="sptaste" id="sptaste" aria-live="polite"></div>
+   <div class="spdots" id="spdots" aria-hidden="true"></div>
+   <div class="row spbtns"><button id="sp-skip" class="alt small">Skip the soup</button><button id="sp-stir" class="gold grow" hidden>🥄 Stir</button><button id="sp-redo" class="alt small" hidden>Make it different</button><button id="sp-serve" class="gold grow" hidden>Serve Mama →</button></div>
+  </div>
  </section>
 
  <div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
@@ -456,7 +533,87 @@ const KOREA={
   potato:'Plain potato won\'t pull. Abroad, cooks mix potato flakes with potato starch for the stretch.',
   pull:'Fufu needs starch that pulls. Potato starch or Korean yam (ma) would help.',
   taste:'Add a real tuber for flavor. Korean yam (ma) or taro (toran) is close to home.'},
- swaps:{potato:'potato starch',bean:'Korean yam (ma)',_:'potato starch + Korean yam'}
+ swaps:{potato:'potato starch',bean:'Korean yam (ma)',_:'potato starch + Korean yam'},
+ /* v1.7 SOUP STEP: everything about the soup in this country. A new country adds its own block.
+    items:  every ingredient Mama can reach for. kind = close (close to home) | cousin (a Korean cousin) | twist (a new idea).
+            art = icon id in SOUP_ART/ART. title/suffix build the dish name. line = taste sentence. note = Recipe book.
+    soups:  the home soups. shelves = what Mama asks for, in order (body, depth, greens, heat), 3 choices each.
+    echoes: when the picks match a real local dish, Mama says so. */
+ soup:{
+  intro:"Fufu is never eaten alone, my child. It needs a soup. Egusi or okra tonight?",
+  first:"Nothing here is wrong. Each choice just makes a different soup.",
+  stir:"Now stir, my child. Slowly.",
+  taste:"Let me taste…",
+  after:"Mama pinches off a little fufu, dips it in the soup and swallows. “Mm. Now it is a meal, my child.”",
+  labels:{close:"Very close to the soup at home.",cousin:"A cousin of the soup at home, with a Korean accent.",twist:"A Seoul original, all Mama's improvising."},
+  soups:{
+   egusi:{name:"Egusi soup",art:"sEgusi",hint:"Thick and nutty, from ground melon seeds",
+    mama:"Egusi! At home it is ground melon seeds. There are none at the market, so we improvise.",
+    real:"Egusi soup is made from ground egusi seeds, the seeds of certain melons and gourds. They are cooked with leafy greens, pepper, and usually palm oil, fish or meat. It is a favorite with swallow.",
+    shelves:[
+     {id:"body",ask:"What will make it thick and nutty?",items:["pumpkinseed","perillaseed","starch"]},
+     {id:"depth",ask:"What gives it deep flavor?",items:["myeolchi","doenjang","beef"]},
+     {id:"greens",ask:"Which greens go in?",items:["spinach","hobakip","kkaennip"]},
+     {id:"heat",ask:"How much pepper?",items:["cheongyang","gochugaru","mild"]}]},
+   okra:{name:"Okra soup",art:"sOkra",hint:"Slippery and green, with a good “draw”",
+    mama:"Okra soup! It needs the draw, that slippery stretch. Let's see what the market has.",
+    real:"Okra soup (okro) is thickened by okra itself, which gives the soup its slippery “draw”. It is cooked with pepper, fish or meat, and often leafy greens, and it is eaten with swallow.",
+    shelves:[
+     {id:"body",ask:"What will give it the draw?",items:["okra","aeuk","grated"]},
+     {id:"depth",ask:"What gives it deep flavor?",items:["myeolchi","doenjang","beef"]},
+     {id:"greens",ask:"Which greens go in?",items:["spinach","hobakip","kkaennip"]},
+     {id:"heat",ask:"How much pepper?",items:["cheongyang","gochugaru","mild"]}]}},
+  items:{
+   pumpkinseed:{name:"Pumpkin seeds, ground",ko:"호박씨",art:"sPumpkinSeed",kind:"close",hint:"Gourd seeds, ground fine",title:"Pumpkin-seed egusi",bits:"curd",bcol:"#e9dca0",col:"#d8bd5c",
+    mama:"Pumpkin seeds! Ground fine, they stand in for egusi.",line:"Ground pumpkin seeds gave it a nutty body, the closest thing to egusi.",
+    note:"Egusi are the seeds of certain melons and gourds. Pumpkin seeds are gourd seeds too, so cooks abroad grind them as a stand-in."},
+   perillaseed:{name:"Perilla seed powder",ko:"들깨가루",art:"sPerillaSeed",kind:"cousin",hint:"Korean nutty seed powder",title:"Perilla egusi",bits:"curd",bcol:"#cdbd98",col:"#bfa57a",
+    mama:"들깨가루! Koreans thicken soups with this. Nutty, like our seeds.",line:"Perilla seed powder made it thick, creamy and nutty.",
+    note:"Perilla seed powder (deulkkae-garu, 들깨가루) is stirred into Korean soups to make them thick, creamy and nutty. Here it plays the part of the egusi seeds."},
+   starch:{name:"Potato starch",ko:"감자전분",art:"potstarch",kind:"twist",hint:"Thickens, but adds no flavor",title:"Starch-thickened egusi",bits:"none",col:"#eadfbd",
+    mama:"Starch? It will thicken, but egusi is all about the seeds. Let's see.",line:"Potato starch made it thick, but plain. Egusi gets its taste from the seeds.",
+    note:"Potato starch thickens a soup but adds no flavor. Egusi is thick and nutty because of its seeds."},
+   okra:{name:"Okra",ko:"오크라",art:"sOkra",kind:"close",hint:"Slippery when cooked",title:"Okra soup",bits:"okra",bcol:"#5f9f3e",col:"#a9b25f",draw:1,
+    mama:"Okra! Some Seoul markets have it. Lovely.",line:"Okra gave it the draw: that slippery stretch that clings to your fufu.",
+    note:"Okra pods release a slippery liquid when cooked. Nigerian cooks call it the draw, and it is what makes okra soup cling to swallow."},
+   aeuk:{name:"Korean mallow (aeuk)",ko:"아욱",art:"sAeuk",kind:"cousin",hint:"A soft leafy cousin of okra",title:"Aeuk okra soup",bits:"leaf",bcol:"#7fb04f",col:"#98a860",draw:1,
+    mama:"아욱! Mallow is okra's cousin. Koreans cook it in soup, so it may draw too.",line:"Aeuk went soft and a little slippery, a gentle draw.",
+    note:"Aeuk (아욱) is Korean mallow, in the same plant family as okra. Koreans cook it into aeuk-guk, a soup usually seasoned with doenjang."},
+   grated:{name:"Grated Korean yam (ma)",ko:"마",art:"sMa",kind:"twist",hint:"Very slippery when grated",title:"Yam-draw okra soup",bits:"ma",bcol:"#fbf8ee",col:"#e3dcc0",draw:1,
+    mama:"마, grated! It is very slippery. A different draw, but let's try.",line:"Grated ma gave a slippery, yammy body. Not okra, but it clings.",
+    note:"Raw ma turns very slippery when grated. In a soup it is Mama's improvisation: a different kind of slippery from okra."},
+   myeolchi:{name:"Dried anchovies",ko:"멸치",art:"sAnchovy",kind:"close",hint:"Dried fish, for deep flavor",suffix:"with anchovy",bits:"fish",bcol:"#c7d3dc",tint:"rgba(140,120,90,.22)",
+    mama:"멸치! Dried fish gives our soups their deep taste. Korean cooks love it too.",line:"Dried anchovies gave it a deep, savory fish flavor, like the dried fish at home.",
+    note:"Dried fish is a big part of the savory flavor in many Nigerian soups. Korean cooks make broth from dried anchovies (myeolchi, 멸치) in the same spirit."},
+   doenjang:{name:"Doenjang",ko:"된장",art:"sDoenjang",kind:"cousin",hint:"Fermented soybean paste",suffix:"with doenjang",bits:"none",tint:"rgba(120,80,35,.34)",
+    mama:"된장! Fermented and salty. Like our iru, the fermented locust beans.",line:"A spoon of doenjang added a deep, salty, fermented savor, a bit like iru.",
+    note:"Doenjang (된장) is Korean fermented soybean paste. Nigerian cooks use fermented locust beans (iru) for a similar deep, savory kick. They taste different, but they do the same job."},
+   beef:{name:"Beef for soup",ko:"소고기",art:"sBeef",kind:"close",hint:"Cut small, quick to cook",suffix:"with beef",bits:"chunk",bcol:"#8a4130",tint:"rgba(120,60,40,.26)",
+    mama:"소고기! Meat makes a soup rich. Good.",line:"Beef made it rich and meaty.",
+    note:"Beef is a common meat in Nigerian soups. Korean butchers sell beef cut for soup (국거리), in small pieces that cook quickly."},
+   spinach:{name:"Spinach",ko:"시금치",art:"sSpinach",kind:"close",hint:"Soft, mild greens",bits:"leaf",bcol:"#2f7d3a",
+    mama:"시금치! Many cooks abroad use spinach for our greens.",line:"Spinach added soft, mild greens.",
+    note:"Spinach is a common stand-in abroad for Nigerian soup greens like ugu (fluted pumpkin leaves)."},
+   hobakip:{name:"Pumpkin leaves (hobak-ip)",ko:"호박잎",art:"sHobak",kind:"cousin",hint:"Gourd-family leaves, like ugu",bits:"leaf",bcol:"#4e9a40",
+    mama:"호박잎! Pumpkin leaves. Our ugu is a gourd leaf too.",line:"Pumpkin leaves added a soft, hearty green, a cousin of ugu.",
+    note:"Hobak-ip (호박잎) are leaves of the hobak, the Korean squash and pumpkin plant. Ugu, the fluted pumpkin leaf used in Nigeria, is another gourd-family leaf. Not the same plant, but a good cousin."},
+   kkaennip:{name:"Perilla leaves (kkaennip)",ko:"깻잎",art:"sKkaen",kind:"twist",hint:"Bold, fragrant leaves",bits:"leaf",bcol:"#24692a",
+    mama:"깻잎! Very fragrant. A wildcard, my child.",line:"Perilla leaves added a bold, fragrant note. A little goes a long way.",
+    note:"Kkaennip (깻잎) are perilla leaves, usually eaten wrapped around rice and meat. Perilla is in the mint family, like scent leaf, which some Nigerian cooks add to soups and stews."},
+   cheongyang:{name:"Cheongyang chili",ko:"청양고추",art:"sCheong",kind:"close",hint:"Small, very hot green chili",bits:"slice",bcol:"#4fa83e",
+    mama:"청양고추! Now THAT has fire. Careful, my child 😄",line:"Cheongyang chili brought real fire, the closest to our pepper.",
+    note:"Cheongyang chilies (청양고추) are small, very hot Korean green peppers. They are about as hot as it gets at a Korean market."},
+   gochugaru:{name:"Gochugaru",ko:"고춧가루",art:"sGochu",kind:"cousin",hint:"Korean red pepper flakes",bits:"flake",bcol:"#c0261a",tint:"rgba(190,60,30,.16)",
+    mama:"고춧가루! Red and warm. It is gentler than our pepper, so use plenty.",line:"Gochugaru gave it a warm red glow and a gentle heat.",
+    note:"Gochugaru (고춧가루) is Korean red pepper flakes. Its heat is usually gentler than scotch bonnet, the pepper many Nigerian cooks use."},
+   mild:{name:"Keep it mild",ko:"",art:"sMild",kind:"twist",hint:"No extra pepper tonight",bits:"none",
+    mama:"Mild tonight? Fine. We can always add pepper at the table.",line:"You kept it mild, so anyone can enjoy it. Pepper can always be added later.",
+    note:"Mild is a choice too. Pepper can be added at the table, a little at a time."}},
+  echoes:[
+   {soup:"okra",all:["aeuk","doenjang"],say:"Mallow with doenjang is the classic Korean way to cook aeuk, in a soup called aeuk-guk. Okra's cousin, in a Korean soup."},
+   {soup:"egusi",all:["pumpkinseed","hobakip"],say:"Pumpkin seeds and pumpkin leaves: both from the gourd family, like egusi itself."},
+   {soup:"egusi",all:["perillaseed"],say:"Koreans already thicken soups with perilla seed powder, for example deulkkae-tang (들깨탕). The ajumma would feel at home."}]
+ }
 };
 const COUNTRY=KOREA;
 const won=n=>COUNTRY.money.sym+n.toLocaleString('en-US');
@@ -475,7 +632,7 @@ const now=()=>performance.now();
 /* ================= SAVE ================= */
 const KEY='fufuForMama.v1';
 function defSave(){let r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
- return {v:1,best:{},stars:{},recipes:{},faces:{},unlocked:1,seenIntro:false,mute:false,reduced:r,relaxed:false,usd:true,learned:{},book:{},bookNew:{},ajmRecent:[],haptics:true};}
+ return {v:1,best:{},stars:{},recipes:{},faces:{},unlocked:1,seenIntro:false,mute:false,reduced:r,relaxed:false,usd:true,learned:{},book:{},bookNew:{},ajmRecent:[],haptics:true,soup:true,seenSoup:false};}
 let SV; try{SV=Object.assign(defSave(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){SV=defSave()}
 if(!SV.learned||typeof SV.learned!=='object')SV.learned={};
 for(const k of ['book','bookNew'])if(!SV[k]||typeof SV[k]!=='object')SV[k]={};
@@ -603,6 +760,46 @@ const ART={
   dt(c,[[32,40,1.8],[56,36,1.8],[70,54,1.8],[44,62,1.8],[26,58,1.6],[60,68,1.6]],'#7d5f30');},
   c(c){flesh(c,'#a8844a','#f7e9a8',2.5);}}
 };
+/* ---------- v1.7 soup icons (flat vector, same helpers as above; w only, 100x100 box) ---------- */
+const SOUP_ART={
+ sEgusi:{w(c){fp(c,'M12 52 C12 78 32 90 50 90 C68 90 88 78 88 52Z','#c2703a','#8a4a1e',2);el(c,50,52,38,10,0,'#7a3b12','#5a2008',1.5);el(c,50,51,33,7,0,'#e7c36a');
+  [[30,50,.3],[40,53,-.4],[50,49,.6],[60,53,-.2],[70,50,.4],[36,47,-.6],[46,56,.1],[56,46,-.3],[64,56,.5],[44,45,.2],[74,54,-.5],[26,54,.6]].forEach(a=>el(c,a[0],a[1],4.5,2.5,a[2],'#f6ecc4','#b89b52',1));
+  ln(c,[[30,90,70,90]],'#8a4a1e',3);}},
+ sOkra:{w(c){const pod=(dx,dy,fill)=>{c.save();c.translate(dx,dy);fp(c,'M16 74 C20 52 40 30 64 18 C72 14 77 20 72 27 C60 46 46 64 36 80 C30 86 14 82 16 74Z',fill,'#2f6a22',2);
+   ln(c,[[26,72,48,38],[32,74,56,36],[24,66,40,42]],'#2f6a22',1.4);fp(c,'M64 18 C68 10 76 12 78 16 C76 22 72 25 66 24Z','#2f5a22','#1f3f16',1.5);c.restore()};
+  pod(10,8,'#6fb04a');pod(-8,-2,'#4f9a3a');}},
+ sPumpkinSeed:{w(c){[[32,38,-.5],[62,34,.4],[48,62,.1],[74,64,-.3],[22,68,.5]].forEach(a=>{el(c,a[0],a[1],12,19,a[2],'#e8e4c4','#a9a273',2);el(c,a[0],a[1],8,14,a[2],'#7fa84a');ln(c,[[a[0]-1,a[1]-9,a[0]-1,a[1]+8]],'#5e8530',1.2)});}},
+ sPerillaSeed:{w(c){fp(c,'M14 56 C14 80 32 90 50 90 C68 90 86 80 86 56Z','#8f6a4a','#5e4028',2);
+  fp(c,'M20 58 C24 36 38 26 50 26 C62 26 76 36 80 58Z','#a69072','#6e5a3c',1.5);
+  [[36,44],[48,38],[60,46],[42,52],[54,54],[68,54],[30,54]].forEach(a=>dt(c,[[a[0],a[1],2.2]],'#6e5a3c'));dt(c,[[44,44,1.2],[58,40,1.2],[50,50,1.2]],'#d9c9a6');
+  el(c,50,58,36,6,0,'#5e4028');}},
+ sAeuk:{w(c){for(let i=0;i<8;i++){const a=i*Math.PI/4;el(c,50+Math.cos(a)*24,46+Math.sin(a)*22,13,13,0,'#8cc05a','#4f7d2a',1.6)}
+  el(c,50,46,28,26,0,'#8cc05a');sp(c,'M50 46 L50 86','#4f7d2a',3);ln(c,[[50,46,30,32],[50,46,70,32],[50,46,26,52],[50,46,74,52],[50,46,50,22]],'#5f9a38',1.6);}},
+ sAnchovy:{w(c){const fish=(dy)=>{c.save();c.translate(0,dy);fp(c,'M10 50 C26 36 56 36 74 48 L92 36 L92 64 L74 52 C56 64 26 64 10 50Z','#cdd9e2','#6f808e',1.8);
+   sp(c,'M18 50 C34 47 56 47 72 50','#8da0b0',1.6);dt(c,[[22,47,2.4]],'#1f2a33');dt(c,[[21.4,46.4,.8]],'#fff');c.restore()};
+  fish(-14);fish(14);}},
+ sDoenjang:{w(c){fp(c,'M20 40 C14 60 20 84 36 88 L64 88 C80 84 86 60 80 40Z','#8a5a34','#5a3518',2);
+  sp(c,'M18 60 C40 66 60 66 82 60','#5a3518',2);el(c,50,40,32,9,0,'#a67447','#5a3518',2);el(c,50,40,25,6,0,'#6b4423');
+  sp(c,'M34 40 C42 37 52 43 60 39','#8a6034',1.6);dt(c,[[44,41,1.2],[56,38,1.2]],'#a67447');}},
+ sBeef:{w(c){fp(c,'M10 46 C14 28 56 20 82 34 C94 44 88 68 70 76 C48 84 18 76 10 46Z','#b8342f','#7a1f1c',2);
+  sp(c,'M20 48 C34 40 52 42 66 36','#f2c4c0',2.2);sp(c,'M26 62 C42 56 60 60 78 52','#f2c4c0',2);sp(c,'M44 70 C56 68 66 66 74 62','#f2c4c0',1.6);}},
+ sSpinach:{w(c){for(const a of [-.5,0,.5]){c.save();c.translate(50,88);c.rotate(a);c.translate(-50,-88);
+   sp(c,'M50 88 L50 52','#3f7a2a',3);fp(c,'M50 12 C74 28 76 54 50 70 C24 54 26 28 50 12Z',a===0?'#2f8a3a':'#3a9a44','#1f5a28',2);ln(c,[[50,66,50,24]],'#1f5a28',1.4);c.restore()}}},
+ sHobak:{w(c){fp(c,'M50 16 L62 10 L68 24 L84 24 L82 40 L94 52 L82 64 C74 80 62 86 50 90 C38 86 26 80 18 64 L6 52 L18 40 L16 24 L32 24 L38 10Z','#4e9a40','#2f6a2a',2);
+  ln(c,[[50,86,50,24],[50,66,24,50],[50,66,76,50],[50,52,34,32],[50,52,66,32]],'#2f6a2a',1.6);}},
+ sKkaen:{w(c){c.beginPath();const N=18;for(let i=0;i<=N;i++){const t=i/N*Math.PI*2-Math.PI/2,r=(i%2?30:36),x=50+Math.cos(t)*r*.95,y=(52+Math.sin(t)*r*(Math.sin(t)>0?1.05:.9));i?c.lineTo(x,y):c.moveTo(x,y)}
+  c.closePath();c.fillStyle='#2e7d32';c.fill();c.strokeStyle='#17501c';c.lineWidth=2;c.lineJoin='round';c.stroke();
+  ln(c,[[50,86,50,22],[50,62,28,46],[50,62,72,46],[50,48,36,34],[50,48,64,34]],'#1c5a22',1.6);sp(c,'M50 86 L50 94','#17501c',3);}},
+ sGochu:{w(c){fp(c,'M14 58 C14 82 32 92 50 92 C68 92 86 82 86 58Z','#8f6a4a','#5e4028',2);
+  fp(c,'M18 60 C22 38 36 24 50 24 C64 24 78 38 82 60Z','#c0261a','#7a1410',1.6);
+  [[34,44],[46,36],[58,42],[40,52],[54,50],[68,52],[28,54],[62,32],[48,28]].forEach((a,i)=>dt(c,[[a[0],a[1],1.8]],i%2?'#8a1410':'#e8503a'));el(c,50,60,36,6,0,'#5e4028');}},
+ sCheong:{w(c){const ch=(dx,dy,fill)=>{c.save();c.translate(dx,dy);fp(c,'M10 72 C28 62 60 38 88 24 C92 30 90 36 84 40 C62 54 34 74 16 80 C10 80 7 76 10 72Z',fill,'#256a22',1.8);
+   fp(c,'M88 24 C90 16 98 16 100 20 C98 26 94 28 90 28Z','#2f5a22','#1f3f16',1.4);c.restore()};ch(-4,-12,'#6fc05a');ch(2,10,'#3fa03a');}},
+ sMild:{w(c){fp(c,'M14 50 C14 76 32 88 50 88 C68 88 86 76 86 50Z','#ffffff','#c9b79a',2.5);el(c,50,50,36,9,0,'#fbf3e2','#c9b79a',2);
+  fp(c,'M64 30 C74 20 86 22 88 30 C80 38 70 38 64 30Z','#6fb04a','#3f7a2a',1.6);tx(c,'MILD',44,70,13,'#7a5a3a',900);}}
+};
+SOUP_ART.sMa=ART.ma;
+Object.assign(ART,SOUP_ART);
 /* pull 0-3 = stretch; taste 0-3 = closeness to fufu's flavour; flesh = colour it adds to the dough */
 /* Home (Nigerian) ingredients. Local market ingredients come from COUNTRY.ingredients. */
 const HOME_ING={
@@ -1089,9 +1286,9 @@ $('#mbubble').onclick=chatHistory;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(curScreen==='s-market')pause();if(curScreen==='s-cook'&&CK&&!CK.done&&!CK.paused)cookPause();}});
 function applyLand(){const w=window.innerWidth,h=window.innerHeight,land=w>=600&&w>=h*1.15,big=land&&h>=700&&w>=1100;document.body.classList.toggle('land',land);document.body.classList.toggle('big',big);document.body.style.setProperty('--z',big?String(Math.min(1.5,h/600,w/1060).toFixed(3)):'1')}
 applyLand();
-function onResize(){applyLand();if(curScreen==='s-market'&&M&&!M.ended&&M.W){layoutMarket(false);drawMarket()}if(curScreen==='s-cook'&&CK&&!CK.done)sizeCook();}
+function onResize(){applyLand();if(curScreen==='s-market'&&M&&!M.ended&&M.W){layoutMarket(false);drawMarket()}if(curScreen==='s-cook'&&CK&&!CK.done)sizeCook();if(curScreen==='s-soup')sizeSoup();}
 window.addEventListener('resize',onResize);
-if(window.ResizeObserver){new ResizeObserver(onResize).observe($('#mcv'));new ResizeObserver(onResize).observe($('#ccv'));}
+if(window.ResizeObserver){new ResizeObserver(onResize).observe($('#mcv'));new ResizeObserver(onResize).observe($('#ccv'));new ResizeObserver(onResize).observe($('#scv'));}
 
 /* ================= COOKING (3-round rhythm) ================= */
 const ccv=$('#ccv'),cctx=ccv.getContext('2d');let CK=null;
@@ -1164,7 +1361,7 @@ const HOME_TIPS={
  beat:'Find a steady beat when you pound. Steady hands make smooth fufu.',
  enough:'One little pot won\'t feed us both. Bring enough to fill the mortar.',
  blend:'Many cooks blend: cassava with plantain, or potato flakes with potato starch. One thing alone is flat.',
- loved:'You listened! Next time make egusi or okra soup to go with it, and I\'ll stay a whole month.',
+ loved:'You listened! Now try both soups, egusi and okra, and I\'ll stay a whole month.',
  good:'Good choices. Steady pounding and a blend of tubers and starch will get you all the way.'};
 const TIPS=Object.assign({},HOME_TIPS,COUNTRY.tips);
 /* ================= EVALUATION =================
@@ -1218,7 +1415,7 @@ let RES=null;const LINES=['','Ah. My child.','So-so.','Good try, my child.','Yes
 let tasteT=[];
 function addSent(l){const box=$('#sents');if([...box.children].some(d=>d.textContent===l))return;const d=document.createElement('div');d.className='sent';d.textContent=l;box.appendChild(d)}
 function showAllSents(){tasteT.forEach(clearTimeout);tasteT=[];if(RES)RES.lines.forEach(addSent)}
-function goTaste(){show('s-taste');RES=evaluate();drawPlate($('#tcv'));$('#sents').innerHTML='';tasteT.forEach(clearTimeout);tasteT=[];
+function goTaste(){show('s-taste');RES=evaluate();$('#b-serve').textContent=(soupOn()&&!RES.empty)?'Now the soup 🍲 →':'Serve Mama →';drawPlate($('#tcv'));$('#sents').innerHTML='';tasteT.forEach(clearTimeout);tasteT=[];
  if(SV.reduced)showAllSents();else RES.lines.forEach((l,i)=>tasteT.push(setTimeout(()=>addSent(l),120+i*250)));}
 $('#s-taste').addEventListener('click',e=>{if(e.target.id!=='b-serve')showAllSents()});
 function drawPlate(cv){const d=DPR();if(!cv._w){cv._w=300;cv._h=190;cv.style.width='300px';cv.style.height='190px';cv.width=300*d;cv.height=190*d;cv._d=d}const c=cv.getContext('2d');c.setTransform(cv._d,0,0,cv._d,0,0);c.clearRect(0,0,300,190);
@@ -1228,9 +1425,9 @@ function drawPlate(cv){const d=DPR();if(!cv._w){cv._w=300;cv._h=190;cv.style.wid
  el(c,258,150,34,12,0,'#7a3b12');el(c,258,146,30,9,0,RES.empty?'#c9b9a3':'#d4881a');}
 function faceFx(el,react){el.classList.remove('facefx-pop','facefx-shake');void el.offsetWidth;el.classList.add(react>=3?'facefx-pop':'facefx-shake');buzz(react===4?[30,60,30]:react===1?60:20)}
 function goMom(){showAllSents();show('s-mom');const R=RES;
- ['#saysub','#tip','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
+ ['#saysub','#tip','#soupnote','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
  const reveal=()=>{if(curScreen!=='s-mom')return;faceCanvas($('#momface'),R.react);faceFx($('#momface'),R.react);$('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+LINES[R.react];$('#saysub').textContent=R.sub;
-  $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;rememberMama(R);bookOnResult(R);
+  $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;$('#soupnote').innerHTML=R.soup?soupNoteHTML(R.soup):'';rememberMama(R);bookOnResult(R);
   const next=SV.mamaLesson;if(next) $('#tip').innerHTML+=`<span class="nm"><b>${next.market?'Next market:':'Next time:'}</b> ${next.brief||next.say}</span>`;
   if(!SV.seenMemory){SV.seenMemory=1;persist();$('#tip').innerHTML+='<span class="nmnote">💡 New: Mama remembers your pot. Look for the green <b>EXTRA</b> and orange <b>SCARCE</b> tags on the stalls.</span>'}
   say(LINES[R.react]+' '+R.tip);if(R.react===4)SFX.chime();else if(R.react===1)SFX.sad();results();
@@ -1249,7 +1446,118 @@ function results(){const R=RES,n=M.n;const stars=1+(R.react>=3?1:0)+(R.react===4
  if(h.endsWith('padding-left:20px">'))h+='<li>Nothing! You spotted the good stuff and took it.</li>';
  $('#missed').innerHTML=h+'</ul>';
  $('#b-next').style.display=n<3?'':'none';$('#b-next').disabled=nextLocked;$('#b-next').textContent=nextLocked?`🔒 Get 2 ⭐`:`Level ${n+1} →`;}
-$('#b-serve').onclick=goMom;
+/* ================= v1.7 SOUP STEP =================
+   After the fufu is made, Mama and the player make a soup from the same local market.
+   No score and no fail: every choice makes a different soup, and Mama explains it.
+   Content lives in COUNTRY.soup, so another country only adds a block. */
+const SOUPC=COUNTRY.soup||null;
+const soupOn=()=>!!SOUPC&&SV.soup!==false;
+let SO=null,soupRaf=0,soupT=[];
+const scv=$('#scv'),sctx=scv.getContext('2d');
+function artCanvas(id,px){const cv=document.createElement('canvas'),d=DPR();cv.width=cv.height=Math.round(px*d);cv.style.width=cv.style.height=px+'px';const c=cv.getContext('2d');c.scale(d*px/100,d*px/100);ART[id].w(c);return cv}
+function sizeSoup(){const r=scv.getBoundingClientRect(),d=DPR();if(r.width<2)return;scv.width=Math.round(r.width*d);scv.height=Math.round(r.height*d);if(SO){SO.W=r.width;SO.H=r.height}}
+function stopSoup(){cancelAnimationFrame(soupRaf);soupRaf=0;soupT.forEach(clearTimeout);soupT=[]}
+function soupLater(f,ms){const id=setTimeout(()=>{if(SO&&curScreen==='s-soup')f()},ms);soupT.push(id)}
+function soupSay(t){$('#sptxt').textContent=t;say('Mama: '+t)}
+function soupDots(){const n=(SO.soup?SOUPC.soups[SO.soup].shelves.length:4)+2,box=$('#spdots');box.innerHTML='';const at=SO.phase==='pick'?0:SO.phase==='shelf'?1+SO.step:SO.phase==='stir'?n-1:n;for(let i=0;i<n;i++){const e=document.createElement('i');if(i<at||SO.phase==='taste')e.className='on';box.appendChild(e)}}
+function soupCard(it,onPick){const b=document.createElement('button');b.className='scard';b.type='button';b.appendChild(artCanvas(it.art,46));
+ const t=document.createElement('span');t.innerHTML=`<span class="nm">${it.name}${it.ko?`<span class="ko">${it.ko}</span>`:''}</span><small>${it.hint}</small>`;b.appendChild(t);b.onclick=()=>onPick(b);return b}
+function goSoup(){stopSoup();show('s-soup');$('#s-soup').classList.remove('tasting');SO={soup:null,picks:{},step:-1,stir:0,phase:'pick',busy:false,drop:null,stirT:0,ripple:0,res:null,W:0,H:0};
+ faceCanvas($('#spface'),0);['#sptaste','#spcards'].forEach(s=>$(s).innerHTML='');
+ $('#sp-skip').hidden=false;$('#sp-stir').hidden=true;$('#sp-redo').hidden=true;$('#sp-serve').hidden=true;
+ const first=!SV.seenSoup;if(first){SV.seenSoup=1;persist()}
+ soupSay(SOUPC.intro);$('#spask').innerHTML='Which soup tonight?'+(first?`<small>${SOUPC.first}</small>`:'');
+ const box=$('#spcards');for(const id of Object.keys(SOUPC.soups)){const s=SOUPC.soups[id];box.appendChild(soupCard({art:s.art,name:s.name,ko:'',hint:s.hint},()=>chooseSoup(id)))}
+ soupDots();requestAnimationFrame(()=>{sizeSoup();soupLoop()});}
+function chooseSoup(id){if(!SO||SO.busy||SO.phase!=='pick')return;SO.busy=true;SO.soup=id;SO.step=0;const s=SOUPC.soups[id];SFX.ping();unlock('sd:'+id);
+ soupSay(s.mama);$('#spcards').innerHTML='';$('#spask').textContent=s.name;soupLater(()=>{SO.busy=false;SO.phase='shelf';showShelf()},SV.reduced?300:1100);}
+function showShelf(){const s=SOUPC.soups[SO.soup],sh=s.shelves[SO.step];SO.busy=false;$('#spask').textContent=sh.ask;const box=$('#spcards');box.innerHTML='';
+ for(const iid of sh.items){const it=SOUPC.items[iid];box.appendChild(soupCard(it,b=>pickItem(iid,b)))}soupDots();}
+function pickItem(iid,btn){if(!SO||SO.busy||SO.phase!=='shelf')return;SO.busy=true;const s=SOUPC.soups[SO.soup],sh=s.shelves[SO.step],it=SOUPC.items[iid];SO.picks[sh.id]=iid;
+ [...$('#spcards').children].forEach(x=>{x.disabled=true;if(x===btn)x.classList.add('picked');else x.classList.add('off')});
+ if(!SV.reduced)SO.drop={art:it.art,t0:now(),x:SO.step%2?-44:44};SFX.splash();buzz(15);SO.ripple=now();
+ unlock('sp:'+iid);soupSay(it.mama);
+ soupLater(()=>{SO.step++;if(SO.step>=s.shelves.length)startStir();else showShelf()},SV.reduced?400:1500);}
+function startStir(){SO.phase='stir';SO.busy=false;SO.stir=0;$('#spcards').innerHTML='';$('#spask').innerHTML='Tap the pot to stir, 3 times.<small>Or press the Stir button.</small>';soupSay(SOUPC.stir);
+ const b=$('#sp-stir');b.hidden=false;b.textContent='🥄 Stir (0 of 3)';soupDots();}
+function doStir(){if(!SO||SO.phase!=='stir'||SO.busy)return;SO.stir++;SO.stirT=now();SFX.whoosh();buzz(10);$('#sp-stir').textContent=`🥄 Stir (${Math.min(3,SO.stir)} of 3)`;
+ if(SO.stir>=3){SO.busy=true;soupLater(startTaste,SV.reduced?200:1000)}}
+function soupResult(){const S=SOUPC,sp=S.soups[SO.soup],P=SO.picks,its=sp.shelves.map(sh=>S.items[P[sh.id]]),body=S.items[P.body],dep=S.items[P.depth];
+ const cnt={close:0,cousin:0,twist:0};its.forEach(i=>cnt[i.kind]++);const chosen=Object.values(P);
+ return {soup:SO.soup,soupName:sp.name,name:body.title+(dep.suffix?' '+dep.suffix:''),lines:its.map(i=>i.line),
+  echo:(S.echoes||[]).filter(e=>e.soup===SO.soup&&e.all.every(k=>chosen.includes(k))).map(e=>e.say),
+  label:cnt.close>=3?S.labels.close:cnt.twist>=2?S.labels.twist:S.labels.cousin,picks:Object.assign({},P),kinds:cnt}}
+function startTaste(){SO.phase='taste';$('#s-soup').classList.add('tasting');SO.busy=false;const R=soupResult();SO.res=R;SO.tasteT=now();SFX.chime();
+ $('#sp-stir').hidden=true;$('#sp-skip').hidden=true;$('#sp-redo').hidden=false;$('#sp-serve').hidden=false;$('#spcards').innerHTML='';
+ $('#spask').textContent='Mama tastes it';soupSay(SOUPC.taste);soupDots();
+ faceCanvas($('#spface'),3);
+ $('#sptaste').innerHTML=`<div class="dish">🍲 ${R.name}</div><div class="near">${R.label}</div><ul>${R.lines.map((l,i)=>`<li style="animation-delay:${i*180}ms">${l}</li>`).join('')}</ul>${R.echo.map(e=>`<div class="echo">💡 ${e}</div>`).join('')}`;
+ soupLater(()=>{soupSay(SOUPC.after)},SV.reduced?200:900);}
+function redoSoup(){if(!SO)return;goSoup()}
+function endSoup(made){const R=made&&SO?SO.res:null;stopSoup();if(RES)RES.soup=R||null;SO=null;goMom()}
+$('#sp-skip').onclick=()=>endSoup(false);$('#sp-serve').onclick=()=>endSoup(true);$('#sp-redo').onclick=redoSoup;$('#sp-stir').onclick=doStir;
+scv.addEventListener('pointerdown',()=>doStir());
+function soupNoteHTML(R){if(!R)return '';return `🍲 <b>Soup:</b> ${R.name}.<span class="mq">${SOUPC.after}</span>`}
+
+/* ---- soup scene (canvas, drawn in code, 300 x 240 logical units) ---- */
+function seeded(n){let s=n*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function inEll(rnd,cx,cy,rx,ry){for(let k=0;k<12;k++){const x=(rnd()*2-1)*.9,y=(rnd()*2-1)*.9;if(x*x+y*y<.8)return[cx+x*rx,cy+y*ry]}return[cx,cy]}
+function brothColor(P){const S=SOUPC,b=P&&P.body&&S.items[P.body];return b?b.col:'#d9ceab'}
+function drawBits(c,type,col,seed,cx,cy,rx,ry,k){if(!type||type==='none')return;const rnd=seeded(seed),n={curd:16,okra:9,leaf:12,ma:8,fish:5,chunk:6,flake:16,slice:6}[type]||8;
+ for(let i=0;i<n;i++){const[x,y]=inEll(rnd,cx,cy,rx,ry),a=rnd()*6.28;
+  if(type==='curd')el(c,x,y,4*k,2.3*k,a,col,'rgba(120,90,30,.35)',.8);
+  else if(type==='okra'){dt(c,[[x,y,3.3*k]],col);dt(c,[[x,y,1.7*k]],'#d9eab0');dt(c,[[x,y,.6*k]],'#6a8a30')}
+  else if(type==='leaf')el(c,x,y,4.5*k,2*k,a,col,'rgba(0,40,0,.35)',.8);
+  else if(type==='ma')el(c,x,y,2.6*k,1.6*k,a,col);
+  else if(type==='fish'){el(c,x,y,5*k,1.8*k,a,col,'#6f808e',.8);dt(c,[[x+Math.cos(a)*-5*k,y+Math.sin(a)*-5*k,1.1*k]],'#1f2a33')}
+  else if(type==='chunk'){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.fillRect(-3*k,-2*k,6*k,4*k);c.restore()}
+  else if(type==='flake')dt(c,[[x,y,1.3*k]],col);
+  else if(type==='slice'){c.beginPath();c.arc(x,y,3*k,0,7);c.strokeStyle=col;c.lineWidth=1.4*k;c.stroke();dt(c,[[x,y,1.2*k]],'#d9f0b8')}}}
+function drawBroth(c,cx,cy,rx,ry,P,t,amp,k){const S=SOUPC,it=id=>P&&P[id]?S.items[P[id]]:null,body=it('body'),dep=it('depth'),gr=it('greens'),ht=it('heat');
+ el(c,cx,cy,rx,ry,0,brothColor(P));if(dep&&dep.tint)el(c,cx,cy,rx,ry,0,dep.tint);if(ht&&ht.tint)el(c,cx,cy,rx,ry,0,ht.tint);
+ c.save();c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.clip();
+ if(body)drawBits(c,body.bits,body.bcol,11,cx,cy,rx,ry,k);if(dep)drawBits(c,dep.bits,dep.bcol,23,cx,cy,rx,ry,k);if(gr)drawBits(c,gr.bits,gr.bcol,37,cx,cy,rx,ry,k);if(ht)drawBits(c,ht.bits,ht.bcol,51,cx,cy,rx,ry,k);
+ if(body&&body.draw){c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.6*k;c.lineCap='round';for(let i=0;i<4;i++){const x=cx-rx*.55+i*rx*.38,w=Math.sin(t*2+i)*(2+amp*5)*k;c.beginPath();c.moveTo(x,cy-ry*.5);c.bezierCurveTo(x+w,cy-ry*.1,x-w,cy+ry*.2,x+w*.5,cy+ry*.6);c.stroke()}}
+ if(amp>0){c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2*k;for(let i=0;i<2;i++){c.beginPath();c.ellipse(cx,cy,rx*(.35+i*.3),ry*(.35+i*.3),0,t*4+i,t*4+i+3.4);c.stroke()}}
+ c.restore();c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=1.2*k;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.stroke();}
+function drawSteam(c,xs,y0,t,n){c.save();c.lineCap='round';c.lineWidth=3;xs.forEach((x,i)=>{const w=SV.reduced?0:Math.sin(t*1.6+i*1.7)*5;c.strokeStyle=`rgba(255,255,255,${.28+Math.min(n,4)*.09})`;c.beginPath();c.moveTo(x,y0);c.bezierCurveTo(x-9+w,y0-14,x+9+w,y0-24,x+w,y0-40);c.stroke()});c.restore()}
+function drawSoup(){if(!SO||!SO.W)return;const c=sctx,d=DPR(),W=SO.W,H=SO.H,k=Math.min(W/300,H/240),tn=now(),t=SV.reduced?0:tn/1000;
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.translate((W-300*k)/2,(H-240*k)/2+H*.02);c.scale(k,k);
+ const P=SO.picks,np=Object.keys(P).length;
+ /* counter */
+ c.fillStyle='#c9a06a';c.fillRect(-60,212,420,60);c.fillStyle='#a9824a';c.fillRect(-60,212,420,5);
+ if(SO.phase==='taste'){drawServe(c,t,np);return}
+ /* pot */
+ fp(c,'M66 112 C58 152 74 198 112 204 L188 204 C226 198 242 152 234 112Z','#7a2e12','#4a1a08',3);
+ sp(c,'M64 140 C100 150 200 150 236 140','#5a2008',3);sp(c,'M70 172 C104 180 196 180 230 172','#5a2008',3);
+ el(c,64,126,10,7,0.3,'#5a2008','#3b1d0e',2);el(c,236,126,10,7,-0.3,'#5a2008','#3b1d0e',2);
+ el(c,150,112,84,19,0,'#3b1d0e','#2a1208',2);
+ for(let i=0;i<5;i++){const fx=112+i*19,fh=9+(SV.reduced?0:Math.sin(t*9+i*2)*3);fp(c,`M${fx-6} 212 C${fx-6} 206 ${fx-2} 202 ${fx} ${212-fh*1.5} C${fx+2} 202 ${fx+6} 206 ${fx+6} 212Z`,i%2?'#ffb02e':'#ff7a1c',null)}
+ const amp=SO.stirT&&!SV.reduced?clamp(1-(tn-SO.stirT)/1400,0,1):0;
+ drawBroth(c,150,113,76,15,P,t,amp,1);
+ /* water pale before choices */
+ drawSteam(c,[116,150,184],98,t,np+(SO.phase==='stir'?2:0));
+ /* ripple */
+ if(SO.ripple&&!SV.reduced){const r=(tn-SO.ripple)/700;if(r>=0&&r<1){c.strokeStyle=`rgba(255,255,255,${.7*(1-r)})`;c.lineWidth=2;c.beginPath();c.ellipse(150,113,20+r*50,4+r*10,0,0,7);c.stroke()}}
+ /* falling ingredient */
+ if(SO.drop){const r=(tn-SO.drop.t0)/650;if(r>=1)SO.drop=null;else if(r>=0){const e=r*r,x=150+SO.drop.x*(1-r),y=-30+e*128;c.save();c.translate(x-21,y-21);c.scale(.42,.42);c.globalAlpha=1-Math.max(0,r-.8)*4;ART[SO.drop.art].w(c);c.restore()}}
+ /* spoon */
+ if(SO.phase==='stir'||amp>0){const a=SO.stirT?(tn-SO.stirT)/1400*Math.PI*5:0,rest=!SO.stirT,tx=150+(rest?30:Math.cos(a)*42),ty=113+(rest?2:Math.sin(a)*8);
+  c.strokeStyle='#b98a52';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(tx,ty);c.lineTo(tx+34,22);c.stroke();el(c,tx,ty+1,8,5,0.3,'#9a6b36','#6e4a24',1.5);
+  if(SO.phase==='stir'&&!SO.stirT&&!SV.reduced){c.save();c.globalAlpha=.5+.5*Math.sin(tn/250);c.strokeStyle='#fff';c.lineWidth=3;c.setLineDash([6,6]);c.beginPath();c.ellipse(150,113,92,24,0,0,7);c.stroke();c.restore()}}
+ /* pre-choice hint: empty pot gets a few bubbles */
+ if(np===0&&!SV.reduced){for(let i=0;i<3;i++){const b=(t*.6+i*.33)%1;dt(c,[[130+i*20,116-b*4,2.2*(1-b)]],'rgba(255,255,255,.7)')}}
+}
+function drawServe(c,t,np){const R=SO.res,P=SO.picks;
+ el(c,150,176,126,30,0,'#fff','#d9c3a8',3);el(c,150,176,98,21,0,'#f5ede0');
+ /* soup bowl */
+ fp(c,'M42 140 C44 176 72 190 98 190 C124 190 152 176 154 140Z','#c2703a','#8a4a1e',2.5);sp(c,'M46 160 C80 168 118 168 150 160','#8a4a1e',2);
+ el(c,98,140,56,13,0,'#5a2008','#3b1d0e',2);drawBroth(c,98,141,50,10,P,t,0,.8);
+ /* fufu, from the player's own pot */
+ const col=M&&M.basket&&M.basket.length?doughColor():'#f4efe2',lumps=RES?Math.round((1-RES.S)*7):0;drawDough(c,210,160,42,30,col,lumps);
+ drawSteam(c,[80,102,124],126,t,4);drawSteam(c,[200,218],128,t,2);}
+function soupLoop(){if(curScreen!=='s-soup'||!SO)return;drawSoup();soupRaf=requestAnimationFrame(soupLoop)}
+$('#b-serve').onclick=()=>{if(soupOn()&&RES&&!RES.empty)goSoup();else goMom()};
 $('#b-retry').onclick=()=>startLevel(M.n);
 $('#b-next').onclick=()=>{const n=Math.min(3,M.n+1);isLocked(n)?lockCard(n):levelCard(n)};
 $('#b-home').onclick=goTitle;
@@ -1327,7 +1635,7 @@ function bookSections(){const notes=COUNTRY.helper.facts;
  return [{id:'ing',name:'Ingredients',items:ORDER.map(id=>({key:'ing:'+id,id,on:!!SV.recipes[id]}))},
   {id:'sw',name:'Swallows',items:SWALLOWS.map(w=>({key:'sw:'+w.id,w,on:!!SV.book['sw:'+w.id]}))},
   {id:'tip',name:'Mama\'s tips',items:TIP_ORDER.map(k=>({key:'tip:'+k,k,on:!!SV.book['tip:'+k]}))},
-  {id:'note',name:COUNTRY.words.notesTitle,items:notes.map(f=>({key:'note:'+f.id,f,on:!!SV.book['note:'+f.id]}))}];}
+  {id:'note',name:COUNTRY.words.notesTitle,items:notes.map(f=>({key:'note:'+f.id,f,on:!!SV.book['note:'+f.id]}))}].concat(SOUPC?[{id:'soup',name:'Soups',items:[...Object.keys(SOUPC.soups).map(id=>({key:'sd:'+id,t:SOUPC.soups[id].name,x:SOUPC.soups[id].real,how:'Make it with Mama.',on:!!SV.book['sd:'+id]})),...Object.keys(SOUPC.items).map(id=>{const I=SOUPC.items[id];return {key:'sp:'+id,t:I.name+(I.ko?' '+I.ko:''),x:I.note,how:'Try it in a soup.',on:!!SV.book['sp:'+id]}})]}]:[]);}
 function bookCount(){const S=bookSections();let n=0,t=0;for(const s of S)for(const i of s.items){t++;if(i.on)n++}return {n,t,nw:Object.keys(SV.bookNew).length}}
 function updBookBtn(){const b=$('#b-book');if(!b)return;const c=bookCount();b.innerHTML=`📖 Recipe book${c.nw?` <span class="newdot">${c.nw} new</span>`:''}`}
 function book(tab){const S=bookSections(),C=bookCount(),NEW=Object.assign({},SV.bookNew);
@@ -1340,10 +1648,11 @@ function book(tab){const S=bookSections(),C=bookCount(),NEW=Object.assign({},SV.
   if(cur==='ing'){body.innerHTML=`<p class="gloss" style="margin-top:0">${GLOSS}</p><p class="muted" style="margin-top:0">Buy an ingredient to unlock its card.</p><div class="grid" id="bk"></div>`;const G=body.querySelector('#bk');
    for(const it of sec.items){const id=it.id,I=ING[id],u=it.on,d=document.createElement('div');d.className='rcard'+(u?'':' locked');const cv=tileCanvas(id,!u);cv.style.maxWidth='96px';d.appendChild(cv);
     const t=document.createElement('div');t.innerHTML=u?`${nd(it.key)}<div class="tier" style="color:${TIERCOL[I.tier]}">${TIERNAME[I.tier]}</div><b>${I.name}</b>${I.ko?` <span class="muted">${I.ko}</span>`:''}<div>${I.fact}</div>`:`<div class="tier muted">Locked</div><b>???</b><div class="muted">Find it at the market.</div>`;d.appendChild(t);G.appendChild(d)}}
-  else{const intro={sw:'Swallows from home. Unlock them by buying and cooking.',tip:'Mama\'s advice, saved each time she gives it.',note:COUNTRY.words.notesIntro}[cur];
+  else{const intro={sw:'Swallows from home. Unlock them by buying and cooking.',tip:'Mama\'s advice, saved each time she gives it.',soup:'Soups to eat with your fufu. Make each one with Mama to unlock it.',note:COUNTRY.words.notesIntro}[cur];
    body.innerHTML=`<p class="muted" style="margin-top:0">${intro}</p><div class="blist">${sec.items.map(it=>{
     if(cur==='sw')return it.on?`<div class="bentry">${nd(it.key)}<b>${it.w.t}</b>${it.w.x}</div>`:`<div class="bentry locked"><b>???</b>${it.w.how}</div>`;
     if(cur==='tip')return it.on?`<div class="bentry">${nd(it.key)}<b>${TIP_TITLES[it.k]}</b>${tipText(it.k)}</div>`:`<div class="bentry locked"><b>???</b>Mama will tell you.</div>`;
+    if(cur==='soup')return it.on?`<div class="bentry">${nd(it.key)}<b>${it.t}</b>${it.x}</div>`:`<div class="bentry locked"><b>???</b>${it.how}</div>`;
     return it.on?`<div class="bentry">${nd(it.key)}<b>${it.f.t}</b>${it.f.note}</div>`:`<div class="bentry locked"><b>???</b>${it.f.ing&&ING[it.f.ing]?`Listen at the ${lcName(ING[it.f.ing].name)} stall.`:COUNTRY.words.listen}</div>`}).join('')}</div>`;}
   b.querySelector('#bk-x').onclick=()=>{closeModal();updBookBtn()};
   for(const it of sec.items)delete SV.bookNew[it.key];persist();},true);}
@@ -1359,6 +1668,7 @@ function settings(fromPause){modal(`<h2>Settings</h2>
  <label class="toggle"><span><b>Vibration</b><br><small class="muted">A short buzz on taps, on phones that support it. Off when sound is off.</small></span><input type="checkbox" id="st-hap" ${SV.haptics===false?'':'checked'}></label>
  <label class="toggle"><span><b>Reduced motion</b><br><small class="muted">No bounces, pulses or shrinking rings.</small></span><input type="checkbox" id="st-rm" ${SV.reduced?'checked':''}></label>
  <label class="toggle"><span><b>Relaxed mode</b><br><small class="muted">No clock. Applies from the next level you start.</small></span><input type="checkbox" id="st-rx" ${SV.relaxed?'checked':''}></label>
+ <label class="toggle"><span><b>Soup step</b><br><small class="muted">After the fufu, make a soup with Mama. You can also skip it each time.</small></span><input type="checkbox" id="st-soup" ${soupOn()||!SOUPC?'checked':''}></label>
  <label class="toggle"><span><b>Show ~$ hints</b><br><small class="muted">Rough US dollars next to local prices (${won(COUNTRY.money.perUsd)} ≈ $1).</small></span><input type="checkbox" id="st-usd" ${showUsd()?'checked':''}></label>
  <div class="col" style="margin-top:12px"><button class="gold" id="st-back">${fromPause?'Back to game':'Done'}</button><button class="alt small" id="st-reset">Reset all progress</button></div>
  <p class="muted center" style="font-size:.8rem">Fufu for Mama · By Ivy Newton, The African Gourmet</p>`,b=>{
@@ -1366,11 +1676,12 @@ function settings(fromPause){modal(`<h2>Settings</h2>
  b.querySelector('#st-hap').onchange=e=>{SV.haptics=e.target.checked;persist()};
  b.querySelector('#st-rm').onchange=e=>{SV.reduced=e.target.checked;persist();applyReduced()};
  b.querySelector('#st-rx').onchange=e=>{SV.relaxed=e.target.checked;persist();$('#t-relaxed2').checked=SV.relaxed};
+ b.querySelector('#st-soup').onchange=e=>{SV.soup=e.target.checked;persist();$('#b-serve').textContent=(soupOn()&&RES&&!RES.empty)?'Now the soup 🍲 →':'Serve Mama →'};
  b.querySelector('#st-usd').onchange=e=>{SV.usd=e.target.checked;persist();for(const k in SPR)delete SPR[k];if(M&&!M.ended&&curScreen==='s-market')renderWallet()};
  b.querySelector('#st-back').onclick=()=>{closeModal();if(fromPause)resume()};
  b.querySelector('#st-reset').onclick=()=>{if(confirm('Reset stars, scores, recipe cards and Mama\'s faces?')){SV=Object.assign(defSave(),{mute:SV.mute,reduced:SV.reduced,usd:SV.usd});persist();closeModal();goTitle()}};});}
 
-function stopAll(){if(M){M.ended=true;cancelAnimationFrame(raf)}ambStop();if(CK)CK.done=true;introTimers.forEach(clearTimeout);introTimers=[];closeModal();}
+function stopAll(){stopSoup();if(M){M.ended=true;cancelAnimationFrame(raf)}ambStop();if(CK)CK.done=true;introTimers.forEach(clearTimeout);introTimers=[];closeModal();}
 
 document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('button'))buzz(8)},{passive:true});
 $('#b-play').onclick=()=>{ac();SV.seenIntro?goLevels():goIntro()};
@@ -1390,6 +1701,7 @@ window.FUFU={state:()=>({screen:curScreen,level:M&&M.n,basket:M?M.basket.map(b=>
  evalBasket:(ids,S,water)=>{const keep=M;M={basket:ids.map(id=>({id})),S,water};const r=evaluate();M=keep;return {react:r.react,H:+r.H.toFixed(2),lines:r.lines,sub:r.sub,tip:r.tip,lesson:r.lesson}},
  setMama:(r)=>{rememberMama(r);return SV.mamaLesson},
  mom:(ids,S,water,first)=>{if(!M)return false;if(first)delete SV.seenMemory;M.basket=ids.map(id=>({id}));M.S=S;M.water=water;RES=evaluate();goMom();return true},
+ soup:()=>SO&&{phase:SO.phase,soup:SO.soup,step:SO.step,stir:SO.stir,picks:Object.assign({},SO.picks),res:SO.res},soupCfg:()=>SOUPC,soupDemo:(ids,S,water)=>{if(!M)return false;M.basket=ids.map(id=>({id}));M.S=S;M.water=water;RES=evaluate();goSoup();return true},
  book:()=>bookCount(),openBook:t=>book(t),facts:()=>COUNTRY.helper.facts.map(f=>({id:f.id,ing:f.ing,say:f.say,note:f.note})),fact:id=>ajmFact(factFor(id)),land:()=>document.body.classList.contains('land'),country:()=>COUNTRY.id,
  market:(n)=>LEVELS[n].lanes.map(c=>({name:c.name,base:Object.assign({},c.pool),tuned:tunePool(c.pool,SV.mamaLesson)}))};
 $('#s-title .pill').textContent=COUNTRY.pill;$('#ajmwho').textContent=COUNTRY.helper.who;
