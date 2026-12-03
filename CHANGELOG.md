@@ -4,17 +4,28 @@ Plain words, for players. Newest first.
 
 ## Next GamePix bundle
 
-GamePix has v1.5 (it is in review). When v1.6 and v1.7 go up together, this is everything players will see that is new since v1.5:
+GamePix has v1.5 (it is in review). When the monthly bundle goes up (v1.6, v1.7 and v1.8), this is everything players will see that is new since v1.5:
 
 - **A soup step (v1.7).** After you make the fufu, you help Mama make a soup to go with it. Pick egusi or okra, then choose what gives it body, deep flavor, greens and heat from the Korean market. For egusi, the close stand-in is pumpkin + sunflower seeds, half and half (pumpkin seeds alone are off in texture). Nothing is scored, and nothing is wrong. Mama explains each choice. You can skip it any time, or turn it off in Settings. The soup facts were checked and verified by Ivy.
 - **Mama's reaction now includes the soup.** The result screen shows the soup you made and a line from Mama. Her face and your stars still depend on the fufu only.
 - **A new Soups page in the Recipe book (v1.7).** Two soups and 15 soup ingredients to unlock.
 - **Mama's closing tip changed (v1.7).** When she gives you a star, she now asks you to try both soups.
+- **Mama's expressions (v1.8).** She has a proud smile, a side-eye if you rush or skip, a "taste it again" squint, and a small nod when you get it right. You can collect them in Mama's faces.
+- **Mama remembers your last pot (v1.8).** The next time you play, she might say "Last time the fufu was lumpy. Let's see today." A warm line if you make a few good pots in a row. Never shaming.
+- **Mama teaches by showing (v1.8).** If a step goes sideways, she takes the cup or the pestle and shows you, instead of a "wrong" message. No fail screens, and still no extra timers.
 - **Korea is now a template (v1.6).** The market, prices, helper and facts are built so new countries can be added. The game plays the same.
 - **Wide screens (v1.6).** On a computer or a wide frame, the market sits on the left and your basket, meter and Mama sit on the right. Cooking and the result screen use the width too.
 - **Better feel (v1.6).** The pound has a thump that matches your timing. Buying makes a coin sound. Mama's face pops when she is happy and shakes when she is not. Phones buzz a little on taps. Sound and vibration respect Mute and a new Vibration switch in Settings.
 - **A Recipe book (v1.6).** Ingredients, swallows, Mama's tips and Korean market notes unlock as you play. A "NEW" dot shows what you just found.
 - **24 food facts from the market ajumma (v1.6).** About Korean ma, potato starch, rice cakes, noodles, markets and more. Ivy has checked every one of them, and they are verified.
+
+## v1.8: Mama's expressions and memory (Dec 3, 2026)
+
+- Mama has four new expressions, drawn in the same style as her other faces, and readable on a phone: a proud smile, a side-eye, a "taste it again" squint, and a small approving nod.
+- She uses them while you play. A proud smile when you pick a gold ingredient or finish the soup. A nod when you hit the beat or add water a little at a time. A side-eye if you rush the pounding, cook too soon, or skip the soup. A squint when she wants to taste again, or when she shows you a gentler way.
+- After a round, she remembers the pot (saved on your device). Next time she may say a short, kind line about last time, and a warm line if you make two or more good pots in a row. It never shames you.
+- If a cooking step goes sideways, Mama teaches by showing. A missed beat and she takes the pestle: "Watch my hand, my child." Water all at once and she takes the cup: "A little at a time, like this." There is still no fail screen and no new timer.
+- The four result faces, the soup step, Settings, the recipe book and all v1.7 behavior are unchanged.
 
 ## v1.7: the soup step (Dec 2, 2026)
 

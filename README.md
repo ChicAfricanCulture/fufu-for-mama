@@ -43,7 +43,7 @@ Open `index.html` in any modern browser, on a phone or a computer. It's one file
 - A **retry hook** that lists what you missed (the good ingredients that went by, and swap ideas)
 - A **shareable result card** drawn on a canvas, downloadable as a PNG
 - A **recipe book** of 17 ingredient fact cards, each unlocked by buying that ingredient
-- A **collection of Mama's faces**
+- A **collection of Mama's faces** (four result faces, plus a proud smile, a side-eye, a squint and a nod in v1.8)
 - **Relaxed mode** (no clock), a **reduced-motion** toggle (it follows your OS setting by default), and **mute**
 - Progress saved in `localStorage`
 - A portrait, phone-first layout using pointer events. The keyboard works too: Space/Enter while cooking, Esc to pause.
@@ -60,6 +60,12 @@ Open `index.html` in any modern browser, on a phone or a computer. It's one file
 | Decoys | tteok (pounded, but sets firm and chewy), regular potato |
 
 Tapioca starch *is* cassava starch, but on its own it's gummy ("Close, but too gluey"). Chik is called kudzu starch, not arrowroot.
+
+## What's new in v1.8
+
+- **More of Mama's expressions.** A proud smile, a side-eye if you rush or skip, a "taste it again" squint, and a small nod when you get it right. They show up while you shop, cook and serve, and you can collect them in Mama's faces.
+- **She remembers your last pot.** Next time you play, she may greet you with a short, kind line about last time, or a warm line if you've made a few good pots in a row. Saved on your device. Never shaming.
+- **She teaches by showing.** If a step goes sideways, Mama takes the cup or the pestle and shows you, instead of a "wrong" message. Still no fail screens, and no new timers.
 
 ## What's new in v1.3
 

@@ -155,12 +155,12 @@ body.land #cookhelp{display:block!important}
 body.land #s-market .basket{flex-wrap:wrap}body.land #s-market .slots{flex-basis:100%}body.land #s-market .slot{max-width:none}
 body.land #b-cook{width:100%;min-height:44px}
 body.land #toast{height:auto;min-height:34px}
-body.land #s-cook.on{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,30%,360px);grid-template-rows:auto auto auto 1fr;column-gap:16px;row-gap:8px}
+body.land #s-cook.on{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,30%,360px);grid-template-rows:auto auto auto auto 1fr;column-gap:16px;row-gap:8px}
 body.land #ccv{grid-column:1;grid-row:1/-1;max-width:none;max-height:none;min-height:0;width:100%;height:100%}
-body.land .cookinfo{grid-column:2;padding-right:0;margin-top:50px;text-align:left}
+body.land #s-cook .cookmom{grid-column:2;margin-top:50px}body.land .cookinfo{grid-column:2;padding-right:0;margin-top:0;text-align:left}
 body.land #cookhelp{grid-column:2;text-align:left}
 body.land #b-auto{grid-column:2;align-self:start}
-body.land .water{left:auto;right:16px;width:clamp(240px,30%,360px);top:auto;bottom:16px}
+body.land .water,body.land #teach{left:auto;right:16px;width:clamp(240px,30%,360px);top:auto;bottom:16px}
 body.land #s-mom.on{display:grid;grid-template-columns:clamp(250px,38%,440px) minmax(0,1fr);column-gap:18px;overflow:hidden}
 body.land #s-mom .momleft,body.land #s-mom .momright{display:flex;flex-direction:column;gap:10px;min-height:0}
 body.land #s-mom .momleft{justify-content:center}
@@ -171,14 +171,25 @@ body.land #s-mom .say{min-height:0}
 body.land.big #s-market.on{grid-template-columns:minmax(0,1fr) clamp(250px,34%,600px)}
 body.land.big #s-cook.on{grid-template-columns:minmax(0,1fr) clamp(240px,32%,560px)}
 body.land.big #s-mom.on{grid-template-columns:clamp(250px,38%,640px) minmax(0,1fr)}
-body.land.big #s-market .mhead,body.land.big #s-market .wallet,body.land.big #s-market .meter,body.land.big #s-market #toast,body.land.big #s-market .basket,body.land.big .cookinfo,body.land.big #cookhelp,body.land.big #b-auto,body.land.big #s-mom .momleft>*,body.land.big #s-mom .momright>*,body.land.big .ajm{zoom:var(--z,1)}
+body.land.big #s-market .mhead,body.land.big #s-market .wallet,body.land.big #s-market .meter,body.land.big #s-market #toast,body.land.big #s-market .basket,body.land.big .cookmom,body.land.big .cookinfo,body.land.big #cookhelp,body.land.big #b-auto,body.land.big #s-mom .momleft>*,body.land.big #s-mom .momright>*,body.land.big .ajm{zoom:var(--z,1)}
 body.land.big .water{width:clamp(240px,32%,560px)}
 /* ---------- v1.6 feel: Mama's face reacts ---------- */
 @keyframes fpop{0%{transform:scale(.9);filter:brightness(1.5) drop-shadow(0 0 16px #ffd23f)}55%{transform:scale(1.07)}100%{transform:none;filter:none}}
 @keyframes fshake{0%,100%{transform:none;filter:none}15%{transform:translateX(-5px);filter:brightness(1.25) drop-shadow(0 0 10px #fff)}35%{transform:translateX(5px)}55%{transform:translateX(-3px)}75%{transform:translateX(2px)}}
 @keyframes fflash{0%{filter:brightness(1.5) drop-shadow(0 0 14px #ffd23f)}100%{filter:none}}
-.facefx-pop{animation:fpop .55s ease-out}.facefx-shake{animation:fshake .5s ease-out}
-.reduced .facefx-pop,.reduced .facefx-shake{animation:fflash .5s ease-out}
+@keyframes fnod{0%,100%{transform:none}22%{transform:translateY(5px) rotate(5deg)}48%{transform:none}70%{transform:translateY(4px) rotate(3deg)}}
+.facefx-pop{animation:fpop .55s ease-out}.facefx-shake{animation:fshake .5s ease-out}.facefx-nod{animation:fnod .7s ease-in-out;transform-origin:50% 80%}
+.reduced .facefx-pop,.reduced .facefx-shake,.reduced .facefx-nod{animation:fflash .5s ease-out}
+#mface,#spface,#cface,#tface{width:44px;height:44px;flex:none;border-radius:50%}
+#s-cook .bubble{background:#4a2e1e;color:#fff;border:1px solid #6a4430;box-shadow:0 2px 0 #1a0e08;min-height:48px}
+#s-cook .bubble .who{color:#f5c518}
+#s-cook .bubble .txt{color:#f2d8b8;font-size:.9rem}
+.teach{position:absolute;left:12px;right:12px;bottom:70px;background:#fff8ec;color:var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px #0006;z-index:4;display:none;gap:10px;align-items:center}
+.teach.on{display:flex;animation:pop .25s ease-out both}.reduced .teach.on{animation:none}
+.teach .txt{font-weight:700;font-size:.95rem;line-height:1.3}
+.teach small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
+.water .wres.teachy{background:#fff7ea;color:var(--ink);border:0}
+@media (max-height:600px){#ccv{min-height:200px}#s-cook .bubble{min-height:42px;padding:4px 8px}}
 /* ---------- v1.6 recipe book ---------- */
 .newdot{display:inline-block;margin-left:6px;background:#c2185b;color:#fff;border-radius:999px;padding:1px 7px;font-size:.72rem;font-weight:800;vertical-align:middle}
 .bktabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
@@ -324,7 +335,7 @@ body.land.big #s-soup .sphead,body.land.big #s-soup .spside{zoom:var(--z,1)}
 
  <section id="s-market" class="screen" aria-label="Market">
   <div class="mhead">
-   <div class="bubble" id="mbubble" role="button" tabindex="0" aria-label="Mama's texts. Tap to read them all."><canvas id="mface" width="36" height="36" aria-hidden="true"></canvas>
+   <div class="bubble" id="mbubble" role="button" tabindex="0" aria-label="Mama's texts. Tap to read them all."><canvas id="mface" width="44" height="44" aria-hidden="true"></canvas>
     <div class="grow"><div class="who">Mama</div><div class="txt" id="mtxt" aria-live="polite"></div><div class="trip" id="trip"><i></i><i></i><i></i></div></div></div>
   </div>
   <div class="wallet" id="wallet" aria-label="Wallet"></div>
@@ -338,9 +349,12 @@ body.land.big #s-soup .sphead,body.land.big #s-soup .spside{zoom:var(--z,1)}
  </section>
 
  <section id="s-cook" class="screen" aria-label="Cooking">
+  <div class="bubble cookmom" id="cbubble"><canvas id="cface" width="44" height="44" aria-hidden="true"></canvas>
+   <div class="grow"><div class="who">Mama</div><div class="txt" id="ctxt" aria-live="polite">Tap when the ring meets the circle. I'll be right here.</div></div></div>
   <div class="cookinfo"><b id="cround">Round 1 of 3</b><div id="chint" style="color:#f2d8b8">Tap when the ring meets the circle.</div></div>
   <canvas id="ccv" aria-label="Cooking. Tap in rhythm."></canvas>
   <div class="water" id="water" hidden aria-live="polite"></div>
+  <div class="teach" id="teach" hidden></div>
   <button id="b-auto" class="small" hidden>🤲 Auto-pound for me</button>
   <p class="center" id="cookhelp" style="margin:0;color:#f2d8b8;font-size:.9rem">Tap when the white ring meets the gold circle. Steady beats make smooth fufu. Rushing makes lumps.</p>
  </section>
@@ -367,7 +381,7 @@ body.land.big #s-soup .sphead,body.land.big #s-soup .spside{zoom:var(--z,1)}
  </section>
 
  <section id="s-soup" class="screen" aria-label="The soup">
-  <div class="sphead"><div class="bubble" id="spbubble"><canvas id="spface" width="36" height="36" aria-hidden="true"></canvas>
+  <div class="sphead"><div class="bubble" id="spbubble"><canvas id="spface" width="44" height="44" aria-hidden="true"></canvas>
    <div class="grow"><div class="who">Mama</div><div class="txt" id="sptxt" aria-live="polite"></div></div></div></div>
   <div class="spwrap"><canvas id="scv" aria-label="The soup pot. Tap it to stir when Mama asks."></canvas></div>
   <div class="spside">
@@ -878,10 +892,63 @@ function drawMom(c,cx,cy,r,mood){c.save();c.translate(cx,cy);const s=r/100;c.sca
   sp(c,'M-20 38 C-10 50 10 50 20 38','#3a1a0e',5);el(c,-36,22,9,5,0,'rgba(230,90,90,.35)');el(c,36,22,9,5,0,'rgba(230,90,90,.35)');}
  else if(mood===4){sp(c,'M-34 6 C-28 -4 -20 -4 -14 6','#1c0f08',5);sp(c,'M14 6 C20 -4 28 -4 34 6','#1c0f08',5);fp(c,'M-26 32 C-16 58 16 58 26 32 Z','#fff','#3a1a0e',4);
   el(c,-38,22,10,6,0,'rgba(230,90,90,.4)');el(c,38,22,10,6,0,'rgba(230,90,90,.4)');drawStar(c,82,-90,18,'#ffd23f','#9a7400',2);}
+ else if(mood==='proud'){sp(c,'M-34 6 C-28 -4 -20 -4 -14 6','#1c0f08',5);sp(c,'M14 6 C20 -4 28 -4 34 6','#1c0f08',5);
+  sp(c,'M-36 -18 C-28 -24 -18 -24 -12 -20','#2a170c',5);sp(c,'M12 -20 C18 -24 28 -24 36 -18','#2a170c',5);
+  sp(c,'M-24 32 C-12 54 12 54 24 32','#3a1a0e',5.5);el(c,-38,20,10,6,0,'rgba(230,90,90,.42)');el(c,38,20,10,6,0,'rgba(230,90,90,.42)');
+  dt(c,[[-70,-8,3],[70,-8,3],[0,-96,3]],'#ffd23f');}
+ else if(mood==='side'){el(c,-24,4,11,8,0,'#fff');el(c,24,4,11,8,0,'#fff');dt(c,[[-17,5,5.2],[31,5,5.2]],eye);
+  sp(c,'M-36 -8 L-12 -11','#2a170c',5);sp(c,'M12 -22 C22 -30 32 -26 38 -16','#2a170c',5.5);
+  sp(c,'M-10 42 C0 46 12 44 20 38','#3a1a0e',5);}
+ else if(mood==='squint'){sp(c,'M-36 2 C-26 10 -16 10 -10 2','#1c0f08',4.5);sp(c,'M10 2 C16 10 26 10 36 2','#1c0f08',4.5);
+  sp(c,'M-32 12 L-12 9','#2a170c',2.5);sp(c,'M12 9 L32 12','#2a170c',2.5);
+  sp(c,'M-36 -10 L-14 -14','#2a170c',4);sp(c,'M14 -14 L36 -10','#2a170c',4);
+  el(c,0,44,9,5.5,0,'#3a1a0e');}
+ else if(mood==='nod'){dt(c,[[-24,4,6.2],[24,4,6.2]],eye);dt(c,[[-22,2,2],[26,2,2]],'#fff');
+  sp(c,'M-36 -16 C-28 -20 -18 -20 -12 -16','#2a170c',5);sp(c,'M12 -16 C18 -20 28 -20 36 -16','#2a170c',5);
+  sp(c,'M-16 38 C-6 48 6 48 16 38','#3a1a0e',5);el(c,-34,22,8,5,0,'rgba(230,90,90,.28)');el(c,34,22,8,5,0,'rgba(230,90,90,.28)');}
  else{dt(c,[[-24,4,6],[24,4,6]],eye);sp(c,'M-16 40 C-6 46 6 46 16 40','#3a1a0e',5);}
  c.restore();}
 function faceCanvas(cv,mood){const d=DPR();if(!cv._w){cv._w=cv.width;cv._h=cv.height;cv.style.width=cv._w+'px';cv.style.height=cv._h+'px';cv.width=cv._w*d;cv.height=cv._h*d;cv._d=d}
  const w=cv._w,h=cv._h,c=cv.getContext('2d');c.setTransform(cv._d,0,0,cv._d,0,0);c.clearRect(0,0,w,h);drawMom(c,w/2,h*.56,Math.min(w,h)*.42,mood);}
+
+/* ---------- v1.8: Mama's expressions and last-time memory ---------- */
+const EXPR=['proud','side','squint','nod'];
+const EXPR_SAY={proud:'I\'m proud of you, my child.',side:'So soon?',squint:'Let me taste that again.',nod:"That's it."};
+let MOM_MOOD=0;
+function momCanvas(){if(curScreen==='s-cook')return $('#cface');if(curScreen==='s-soup')return $('#spface');if(curScreen==='s-mom')return $('#momface');if(curScreen==='s-market')return $('#mface');return $('#titleface')}
+function fxKind(react){if(react==='nod')return 'nod';if(react==='proud'||react==='pop'||react==='squint'||(typeof react==='number'&&react>=3))return 'pop';return 'shake'}
+function unlockFace(mood){if(mood===0||mood==null)return;if(!SV.faces[mood]){SV.faces[mood]=1;persist()}}
+function mamaExpr(mood,line,fx){MOM_MOOD=mood;const cv=momCanvas();if(cv){faceCanvas(cv,mood);faceFx(cv,fx||mood);unlockFace(mood)}
+ if(line){if(curScreen==='s-cook'&&$('#ctxt')){$('#ctxt').textContent=line;say('Mama: '+line)}else if(curScreen==='s-soup')soupSay(line);else if(curScreen==='s-market')mamaText(line)}}
+
+/* Last visit, stored on this device. Short, kind, never shaming. */
+const MEM_LINES={
+ empty:"Last time the pot was empty. Let's fill it together today.",
+ water:"Last time the fufu was lumpy. Let's see today.",
+ beat:"Last time the fufu was lumpy. Let's see today.",
+ glue:"Last time it was a bit gluey. We'll go easy on the starch today.",
+ sweet:"Last time it leaned a little sweet. Let's see today.",
+ bean:"Last time we had bean flour in the pot. We'll keep that for breakfast today.",
+ tteok:"Last time the tteok made it chewy. We'll look for a softer starch today.",
+ jelly:"Last time it set a little firm. Let's see today.",
+ chewy:"Last time it came out chewy. Let's see today.",
+ potato:"Last time the potato made it soft. A starch with more pull would help today.",
+ mono:"Last time it was all one thing. A blend might be nice today.",
+ enough:"Last time the pot was a little small. We'll bring a bit more today.",
+ pull:"Last time it needed more pull. Look for yam or cassava today.",
+ taste:"Last time the taste was a little quiet. Let's see today.",
+ blend:"Last time it was mostly one starch. A blend might sing today.",
+ diff:"Last time we had a different swallow. Fufu would be lovely today.",
+ loved:"Last time you listened so well. I still taste it.",
+ close:"Last time you made a good pot. Let's see today.",
+ good:"Last time you made a good pot. Let's see today."};
+const STREAK_LINE={2:"Two good pots in a row. I like this, my child.",3:"Three good pots in a row. I'm proud of you.",4:"You keep listening. That makes me smile."};
+function memoryLine(){const m=SV.runMem;if(!m)return '';if((m.streak||0)>=2)return STREAK_LINE[Math.min(4,m.streak)]||STREAK_LINE[4];
+ if(m.lumpy&&(m.lesson==='water'||m.lesson==='beat'||!MEM_LINES[m.lesson]))return MEM_LINES.water;return MEM_LINES[m.lesson]||MEM_LINES.close}
+function memoryMood(){const m=SV.runMem;if(!m)return 0;if((m.streak||0)>=2)return 'proud';if(m.lumpy||m.lesson==='water'||m.lesson==='beat')return 'squint';if((m.react||0)>=3||m.lesson==='loved')return 'nod';return 0}
+function saveRunMemory(R){const good=R.react>=3,prev=SV.runMem||{};SV.runMem={lesson:R.lesson,react:R.react,water:R.water,stars:R.stars,lumpy:R.water==='all'||(R.rhythm||0)<.5||(R.S||0)<.6,streak:good?(prev.streak||0)+1:0,n:M&&M.n};persist()}
+function speakMemory(){const mem=memoryLine();if(!mem)return '';const mood=memoryMood();mamaExpr(mood||0,mem,mood||'pop');return mem}
+
 /* ================= LEVELS ================= */
 const LEVELS=COUNTRY.levels;
 const GOLDF=1.28;
@@ -938,7 +1005,7 @@ function updMute(){$('#b-mute').textContent=SV.mute?'🔇':'🔊';$('#b-mute').s
 updMute();
 
 /* ================= TITLE / INTRO / LEVELS ================= */
-function goTitle(){stopAll();show('s-title');faceCanvas($('#titleface'),3);updBookBtn();}
+function goTitle(){stopAll();show('s-title');faceCanvas($('#titleface'),(SV.runMem&&SV.runMem.streak>=2)?'proud':3);updBookBtn();}
 let introTimers=[];
 function goIntro(){stopAll();show('s-intro');const scr=$('#introscr');scr.querySelectorAll('.msg').forEach(m=>m.remove());faceCanvas($('#introface'),0);
  const msgs=COUNTRY.intro;
@@ -954,7 +1021,7 @@ function lockCard(n){modal(`<h2>🔒 Level ${n} · ${LEVELS[n].title}</h2><p><b>
  <div class="row"><button class="alt grow" id="lk-x">OK</button><button class="gold grow" id="lk-go">Play Level ${n-1}</button></div>`,b=>{b.querySelector('#lk-x').onclick=closeModal;b.querySelector('#lk-go').onclick=()=>{closeModal();levelCard(n-1)}});}
 function levelCard(n){const lv=LEVELS[n];
  const card=lv.card.replace(new RegExp(COUNTRY.money.sym.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([\\d,]+)','g'),(m,v)=>wonU(+v.replace(/,/g,'')));
- modal(`<h2>Level ${n} · ${lv.title}</h2><p>${card}</p>${SV.mamaLesson?`<p class="tip"><b>Mama remembers:</b> ${SV.mamaLesson.say}</p>`:''}${n===1?`<p class="gloss">${GLOSS}</p><p class="muted" style="font-size:.9rem">💱 ${WON_NOTE}</p>`:''}${SV.relaxed?'<p class="pill">Relaxed mode: no clock</p>':'<p class="muted">Mama\'s texts are your clock. When she arrives, you cook.</p>'}
+ modal(`<h2>Level ${n} · ${lv.title}</h2><p>${card}</p>${memoryLine()?`<p class="tip"><b>Mama:</b> ${memoryLine()}</p>`:''}${SV.mamaLesson?`<p class="tip"><b>Mama remembers:</b> ${SV.mamaLesson.say}</p>`:''}${n===1?`<p class="gloss">${GLOSS}</p><p class="muted" style="font-size:.9rem">💱 ${WON_NOTE}</p>`:''}${SV.relaxed?'<p class="pill">Relaxed mode: no clock</p>':'<p class="muted">Mama\'s texts are your clock. When she arrives, you cook.</p>'}
  <div class="row"><button class="alt grow" id="mc-x">Back</button><button class="gold grow" id="mc-go">Start</button></div>`,b=>{b.querySelector('#mc-x').onclick=closeModal;b.querySelector('#mc-go').onclick=()=>{closeModal();startLevel(n)}});}
 
 /* ================= WALLET MATH (Korean won notes and coins) ================= */
@@ -1064,6 +1131,8 @@ function buy(l,t){const I=ING[t.id];
  const ST=slotTarget(M.basket.length-1);M.flyers.push({id:t.id,x:R.x+TW/2,y:R.y+TH/2,tx:ST.x,ty:ST.y,t:0});
  SFX.coin();SFX.bounce();buzz(12);const fresh=!SV.recipes[t.id];SV.recipes[t.id]=1;if(fresh)SV.bookNew['ing:'+t.id]=1;persist();bookOnBuy(t.id);
  toast(`+ ${I.name} · ${wonT(I.price)}${pay.s>I.price?` · change ${won(pay.s-I.price)}`:''}${fresh?' · 📖 new card!':''}`);say(`Bought ${I.name}`);
+ if(I.tier==='gold')mamaExpr('proud',null,'pop');else if(I.tier==='good')mamaExpr('nod',null,'nod');
+ else if((I.tier==='wrong'||I.tier==='decoy')&&!M.fired.beanShow){M.fired.beanShow=1;mamaExpr('squint',I.tier==='wrong'?"Bean flour is for moin moin, my child. For swallow, look for yam or cassava.":"That one sets firm, my child. Look for a softer starch.",'pop')}
  renderBasket(M.basket.length-1);renderWallet();renderMeter();checkCombos(t.id);tut('buy');ajmAfterBuy(t.id);
  if(M.basket.length===3&&!M.fired.n3){M.fired.n3=1;setTimeout(()=>{if(M&&!M.ended&&M.basket.length<5)toast('Basket holds 5. You can Go cook anytime 🍲',3800)},1400)}
  if(M.basket.length>=5)setTimeout(()=>{if(M&&!M.ended)toast('Basket full! Tap Go cook 🍲',3000)},1300);}
@@ -1193,7 +1262,9 @@ const GOALS=COUNTRY.goals,NUDGE=COUNTRY.nudge;
 function mamaText(t,ping){if(!M)return;M.chat=M.chat||[];M.chat.push(t);$('#mtxt').textContent=t;if(ping!==false)SFX.ping();
  const b=$('#mbubble');if(!SV.reduced){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce')}}
 function hintTick(){if(!M||M.relaxed===undefined)return;const t=M.t;M.hints=M.hints||{};
- if(!M.hints.goal&&t>=2.5&&!(M.ft&&M.tut&&!M.tut.done&&M.tut.step==='learn')){M.hints.goal=1;mamaText(M.hello||GOALS[M.n])}
+ if(!M.hints.goal&&t>=2.5&&!(M.ft&&M.tut&&!M.tut.done&&M.tut.step==='learn')){M.hints.goal=1;const mem=memoryLine();
+  if(mem){speakMemory();const n=M.n;setTimeout(()=>{if(M&&M.n===n&&!M.ended&&!M.hints.afterMem){M.hints.afterMem=1;mamaText(M.hello||GOALS[M.n]);if(!memoryMood())faceCanvas($('#mface'),0)}},SV.reduced?200:4500)}
+  else mamaText(M.hello||GOALS[M.n])}
  const marks=M.relaxed?[25,50]:[M.dur*.3,M.dur*.65];
  marks.forEach((m,i)=>{if(!M.hints['n'+i]&&t>=m){M.hints['n'+i]=1;const v=verdict(profile(M.basket.map(b=>b.id)));mamaText(NUDGE[v.code]||NUDGE.ok)}});}
 function chatHistory(){if(!M||M.ended)return;const wasPaused=M.paused;M.paused=true;
@@ -1203,7 +1274,7 @@ function chatHistory(){if(!M||M.ended)return;const wasPaused=M.paused;M.paused=t
 /* ---------- ingredient info card ---------- */
 function openInfo(l,t,first){if(!M||M.ended)return;const I=ING[t.id];M.slow=M.relaxed?0:.15;M.info=t;
  if(!SV.learned[t.id]){SV.learned[t.id]=1;persist()}
- const tierLine={gold:'★ Gold: the real thing. Rare and pricey.',good:'Good stand-in, especially in a blend.',diff:'Makes a different swallow, not fufu.',wrong:'Wrong category for swallow.',decoy:'Tempting, but not the right texture.'}[I.tier];
+ const tierLine={gold:'★ Gold: the real thing. Rare and pricey.',good:'Good stand-in, especially in a blend.',diff:'Makes a different swallow, not fufu.',wrong:'A different kind of food, not a swallow.',decoy:'Tempting, but not the right texture.'}[I.tier];
  const shut=t.sold?'sold':lunchOn(l)?'lunch':'';
  const ex=shut==='sold'?'<p class="note">'+COUNTRY.words.soldOut+' · <b>Sold out</b> at this stall. Another one will come along.</p>':shut==='lunch'?'<p class="note">🍱 '+COUNTRY.words.lunch+' · This stall is on <b>lunch break</b>. Back in a few seconds.</p>':'';
  modal(`<div class="info">${first?'<div class="pill" style="margin-bottom:6px">✨ New ingredient</div>':''}<div class="row" style="align-items:flex-start"><div id="if-art" style="width:72px;flex:none"></div><div class="grow"><h2 style="margin:0">${I.name}</h2>${I.ko?`<div class="muted">${I.ko}</div>`:''}<div><b>${wonU(I.price)}</b></div></div></div>
@@ -1298,33 +1369,46 @@ const ROUNDS=[{name:'Pound',hint:'Tap to pound, on the beat.',sfx:'thud'},{name:
 const RHYTHM_ROUNDS=ROUNDS.filter(r=>!r.choice).length;
 const BEATS=6;
 function sizeCook(){const r=ccv.getBoundingClientRect(),d=DPR();ccv.width=Math.round(r.width*d);ccv.height=Math.round(r.height*d);if(CK){CK.W=r.width;CK.H=r.height}}
-function startCook(){show('s-cook');$('#cookhelp').textContent=(SV.reduced?'Tap when the gold dial fills up and flashes green.':'Tap when the white ring meets the gold circle.')+' The timing is forgiving. What you bought matters most.';const bi=M.L.beat*(M.relaxed?1.15:1);CK={bi,round:-1,scores:[],extra:0,fx:[],pest:0,done:false,paused:false,phase:null,water:null,auto:false};
- $('#water').hidden=true;const ab=$('#b-auto');ab.hidden=!M.relaxed;ab.textContent='🤲 Auto-pound for me';ab.classList.remove('on');sizeCook();nextRound();requestAnimationFrame(cookLoop);}
+function startCook(){show('s-cook');$('#cookhelp').textContent=(SV.reduced?'Tap when the gold dial fills up and flashes green.':'Tap when the white ring meets the gold circle.')+' The timing is forgiving. What you bought matters most.';const bi=M.L.beat*(M.relaxed?1.15:1);CK={bi,round:-1,scores:[],extra:0,fx:[],pest:0,done:false,paused:false,phase:null,water:null,auto:false,taught:false,teach:false,rushed:false,goodOnce:false};
+ $('#water').hidden=true;$('#teach').hidden=true;$('#teach').className='teach';const ab=$('#b-auto');ab.hidden=!M.relaxed;ab.textContent='🤲 Auto-pound for me';ab.classList.remove('on');sizeCook();
+ const rush=M.t<10;faceCanvas($('#cface'),rush?'side':0);$('#ctxt').textContent=rush?"So soon? Alright, let's see the pot.":'Tap when the ring meets the circle. I\'ll be right here.';if(rush){faceFx($('#cface'),'side');unlockFace('side');MOM_MOOD='side'}
+ nextRound();requestAnimationFrame(cookLoop);}
 function showWater(){CK.phase='water';const W=$('#water'),opts=[['slow','💧 Add water a little at a time'],['all','🌊 Pour it all in at once']];if(Math.random()<.5)opts.reverse();
  W.innerHTML=`<p class="wq"><b>The dough is pounded. Now add warm water.</b></p><div class="col">${opts.map(o=>`<button class="alt" data-w="${o[0]}">${o[1]}</button>`).join('')}</div>`;W.hidden=false;
  W.querySelectorAll('button').forEach(b=>b.onclick=()=>chooseWater(b.dataset.w));W.querySelector('button').focus({preventScroll:true});say('Add water. Choose: a little at a time, or pour it all in.');}
 function chooseWater(v){if(!CK||CK.water)return;CK.water=v;SFX.splash();const W=$('#water'),ok=v==='slow';
- W.innerHTML=`<p class="wres ${ok?'ok':'bad'}">${ok?'✓ <b>A little at a time.</b> The dough drinks it in evenly, so it stays smooth.':'✗ <b>All at once.</b> The outside goes soggy and the inside stays in dry lumps.'}</p><button class="gold" id="w-go" style="width:100%">Next: Turn the dough →</button>`;
+ if(ok){mamaExpr('nod',"That's it. A little at a time.",'nod');
+  W.innerHTML=`<p class="wres ok">Mama nods. <b>A little at a time.</b> The dough drinks it in evenly, so it stays smooth.</p><button class="gold" id="w-go" style="width:100%">Next: Turn the dough →</button>`}
+ else{mamaExpr('squint','Let me show you. A little at a time, like this.','pop');
+  W.innerHTML=`<p class="wres teachy">Mama takes the cup. <b>A little at a time, like this.</b> All at once, the outside goes soggy and the inside stays in dry lumps.</p><button class="gold" id="w-go" style="width:100%">Next: Turn the dough →</button>`}
  say(W.textContent);W.querySelector('#w-go').onclick=()=>{W.hidden=true;CK.phase=null;nextRound()};W.querySelector('#w-go').focus({preventScroll:true});}
 function nextRound(){CK.round++;if(CK.round>=3){finishCook();return}const R=ROUNDS[CK.round];$('#cround').textContent=`Round ${CK.round+1} of 3 · ${R.name}`;$('#chint').textContent=R.hint;
  if(R.choice){showWater();return}startRhythm();}
 function startRhythm(){const R=ROUNDS[CK.round];
  const t0=now()+300;CK.lead=[t0,t0+CK.bi];CK.beats=[];for(let i=0;i<BEATS;i++)CK.beats.push({t:t0+CK.bi*(2+i),j:null});CK.ticked=-1;say(`Round ${CK.round+1}: ${R.name}. ${R.hint}`);}
 const WIN=()=>Math.min(430,CK.bi*.49);
-function cookTap(){if(!CK||CK.done||CK.paused||CK.round>2||CK.phase==='water'||ROUNDS[CK.round].choice)return;ac();const tn=now();const R=ROUNDS[CK.round];CK.pest=1;
- if(tn<CK.beats[0].t-CK.bi*.5){SFX[R.sfx](.5);buzz(8);CK.fx.push({label:'Wait for the ring…',col:'#f2d8b8',t:tn});return}
+function cookTap(){if(!CK||CK.done||CK.paused||CK.teach||CK.round>2||CK.phase==='water'||ROUNDS[CK.round].choice)return;ac();const tn=now();const R=ROUNDS[CK.round];CK.pest=1;
+ if(tn<CK.beats[0].t-CK.bi*.5){SFX[R.sfx](.5);buzz(8);CK.fx.push({label:'Wait for the ring…',col:'#f2d8b8',t:tn});if(!CK.rushed){CK.rushed=1;mamaExpr('side','So soon? Wait for the ring, my child.','shake')}return}
  let best=null,bd=1e9;for(const b of CK.beats){if(b.j!==null)continue;const dd=Math.abs(tn-b.t);if(dd<bd){bd=dd;best=b}}
- if(best&&bd<=WIN()){const sc=bd<=200?1:bd<=350?.8:.55;best.j=sc;SFX[R.sfx](sc===1?1.3:sc>=.8?.95:.65);buzz(sc===1?30:sc>=.8?18:10);CK.shake=sc===1?1:sc>=.8?.5:.2;CK.scores.push(sc);CK.fx.push({label:sc===1?'Perfect!':sc>=.8?'Good':'Close',col:sc===1?'#7CFC9A':sc>=.8?'#ffe066':'#ffb366',t:tn});}
- else{SFX[R.sfx](.45);buzz(8);CK.extra++;CK.fx.push({label:'Easy… wait for the ring',col:'#ffb366',t:tn});}}
+ if(best&&bd<=WIN()){const sc=bd<=200?1:bd<=350?.8:.55;best.j=sc;SFX[R.sfx](sc===1?1.3:sc>=.8?.95:.65);buzz(sc===1?30:sc>=.8?18:10);CK.shake=sc===1?1:sc>=.8?.5:.2;CK.scores.push(sc);CK.fx.push({label:sc===1?'Perfect!':sc>=.8?'Good':'Close',col:sc===1?'#7CFC9A':sc>=.8?'#ffe066':'#ffb366',t:tn});
+  if(sc===1)mamaExpr('nod',"That's it.",'nod');else if(sc>=.8&&!CK.goodOnce){CK.goodOnce=1;mamaExpr('nod',null,'nod')}}
+ else{SFX[R.sfx](.45);buzz(8);CK.extra++;if(!CK.taught)startTeach();else{CK.fx.push({label:'With me…',col:'#ffb366',t:tn});if(!CK.rushed){CK.rushed=1;mamaExpr('side','Easy, my child. Wait for the ring.','shake')}}}}
 ccv.addEventListener('pointerdown',e=>{e.preventDefault();cookTap();});
 document.addEventListener('keydown',e=>{if(curScreen==='s-cook'&&(e.code==='Space'||e.code==='Enter')&&!$('#modal').classList.contains('on')&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){e.preventDefault();cookTap()}if(e.code==='Escape'&&curScreen==='s-market'){if(M&&M.info)closeInfo();else pause()}if((e.code==='Enter'||e.code==='Space')&&document.activeElement===$('#mbubble')){e.preventDefault();chatHistory()}});
 function cookPause(){CK.paused=true;const pt=now();modal(`<h2>Paused</h2><p>The pot can wait a moment.</p><button class="gold" id="cp" style="width:100%">Resume</button>`,b=>b.querySelector('#cp').onclick=()=>{closeModal();const sh=now()-pt;CK.beats.forEach(x=>x.t+=sh);CK.lead=CK.lead.map(x=>x+sh);CK.paused=false;});}
 function smoothNow(){const judged=CK.scores.length;const r=judged?clamp(CK.scores.reduce((a,b)=>a+b,0)/judged-.03*CK.extra,0,1):1;return CK.water==='all'?Math.min(r,.45):r;}
+function startTeach(){if(!CK||CK.taught||CK.phase==='water'||CK.done)return;CK.taught=true;CK.teach=true;CK.teachT=now();CK.hold=now();
+ mamaExpr('nod','Watch my hand, my child. Tap when the ring meets the circle.','nod');
+ const box=$('#teach');box.hidden=false;box.className='teach on';
+ box.innerHTML='<canvas id="tface" width="52" height="52" aria-hidden="true"></canvas><div class="txt">Watch my hand, my child.<small>Tap when the ring meets the circle.</small></div>';
+ faceCanvas($('#tface'),'nod');SFX.ping()}
+function endTeach(){if(!CK||!CK.teach)return;const sh=now()-CK.hold;CK.beats.forEach(x=>{if(x.j===null)x.t+=sh});if(CK.lead)CK.lead=CK.lead.map(x=>x+sh);CK.teach=false;$('#teach').className='teach';$('#teach').hidden=true}
 function cookLoop(){if(!CK||CK.done)return;const tn=now();
- if(!CK.paused&&CK.phase!=='water'&&!ROUNDS[CK.round].choice){
+ if(CK.teach){if(tn-(CK.teachT||0)>(SV.reduced?700:1600))endTeach();CK.pest=Math.max(0,((tn-(CK.teachT||0))/800%1)<.5?1:0)}
+ else if(!CK.paused&&CK.phase!=='water'&&!ROUNDS[CK.round].choice){
   if(CK.auto)for(const b of CK.beats)if(b.j===null&&tn>=b.t-15&&tn<=b.t+WIN()){b.j=.8;CK.scores.push(.8);CK.fx.push({label:'Good',col:'#ffe066',t:tn});SFX[ROUNDS[CK.round].sfx]();CK.pest=1}
   CK.lead.forEach((t,i)=>{if(tn>=t&&CK.ticked<i){CK.ticked=i;SFX.tick()}});
-  CK.beats.forEach((b,i)=>{if(tn>=b.t&&CK.ticked<2+i){CK.ticked=2+i;SFX.tick()}if(b.j===null&&tn>b.t+WIN()){b.j=0;CK.scores.push(0);CK.fx.push({label:'Missed',col:'#ff9a9a',t:tn});SFX.miss()}});
+  CK.beats.forEach((b,i)=>{if(tn>=b.t&&CK.ticked<2+i){CK.ticked=2+i;SFX.tick()}if(b.j===null&&tn>b.t+WIN()){b.j=0;CK.scores.push(0);if(!CK.taught){CK.fx.push({label:'With me…',col:'#ffb366',t:tn});SFX.miss();startTeach()}else{CK.fx.push({label:'With me…',col:'#ffb366',t:tn});SFX.miss()}}});
   if(tn>CK.beats[BEATS-1].t+500){nextRound();if(CK.done)return}
   CK.pest=Math.max(0,CK.pest-.12);CK.shake=Math.max(0,(CK.shake||0)-.08);}
  if(CK.beats)drawCook(tn);
@@ -1339,8 +1423,9 @@ function drawCook(tn){const c=cctx,d=DPR(),W=CK.W,H=CK.H;c.setTransform(d,0,0,d,
  if(nb){const k=(nb.t-tn)/CK.bi;
   if(SV.reduced){if(k<1){c.beginPath();c.moveTo(cx,ty);c.arc(cx,ty,R-6,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(1-k,0,1));c.closePath();c.fillStyle=Math.abs(k)<.15?'rgba(124,252,154,.6)':'rgba(255,210,63,.45)';c.fill()}}
   else if(k<1.2&&k>-.2){c.beginPath();c.arc(cx,ty,R*(1+1.25*clamp(k,0,1.2)),0,7);c.lineWidth=4;c.strokeStyle=Math.abs(k)<.15?'#7CFC9A':'#fff';c.stroke()}}
- const lead=!choice&&tn<CK.beats[0].t-CK.bi*.5;
- tx(c,lead?(tn<CK.lead[0]?'Ready…':tn<CK.lead[1]?'2':'1'):ROUNDS[CK.round].name.toUpperCase(),cx,ty,lead?R*.55:R*.3,'#fff',900);
+ if(CK.teach){const k=clamp((tn-(CK.teachT||tn))/800,0,1);c.beginPath();c.arc(cx,ty,R*(1+1.15*(1-k)),0,7);c.lineWidth=4;c.strokeStyle=k>.82?'#7CFC9A':'#fff';c.stroke()}
+ const lead=!choice&&!CK.teach&&tn<CK.beats[0].t-CK.bi*.5;
+ tx(c,CK.teach?'WATCH':(lead?(tn<CK.lead[0]?'Ready…':tn<CK.lead[1]?'2':'1'):ROUNDS[CK.round].name.toUpperCase()),cx,ty,(CK.teach||lead)?R*.4:R*.3,'#fff',900);
  if(!choice)for(let i=0;i<BEATS;i++){const b=CK.beats[i];dt(c,[[cx-(BEATS-1)*9+i*18,ty+R+22]],b.j===null?'rgba(255,255,255,.25)':b.j>=1?'#7CFC9A':b.j>=.7?'#ffe066':b.j>0?'#ffb366':'#ff7a7a',5)}
  const mw=Math.min(W*.42,H*.34,180),my=Math.min(H-mw*.62,H*.55+mw*.4);const lumps=Math.round((1-smoothNow())*7);
  c.fillStyle='#7a4a24';c.beginPath();c.moveTo(cx-mw/2,my-mw*.32);c.lineTo(cx+mw/2,my-mw*.32);c.lineTo(cx+mw*.34,my+mw*.3);c.lineTo(cx-mw*.34,my+mw*.3);c.closePath();c.fill();
@@ -1425,19 +1510,23 @@ function drawPlate(cv){const d=DPR();if(!cv._w){cv._w=300;cv._h=190;cv.style.wid
  if(!RES.empty)drawDough(c,140,112,60,40,doughColor(),Math.round((1-RES.S)*7));
  else{sp(c,'M125 110 C115 90 135 80 125 60','rgba(150,130,110,.5)',3);sp(c,'M158 110 C148 90 168 80 158 60','rgba(150,130,110,.5)',3)}
  el(c,258,150,34,12,0,'#7a3b12');el(c,258,146,30,9,0,RES.empty?'#c9b9a3':'#d4881a');}
-function faceFx(el,react){el.classList.remove('facefx-pop','facefx-shake');void el.offsetWidth;el.classList.add(react>=3?'facefx-pop':'facefx-shake');buzz(react===4?[30,60,30]:react===1?60:20)}
+function faceFx(el,react){if(!el)return;const kind=fxKind(react);el.classList.remove('facefx-pop','facefx-shake','facefx-nod');void el.offsetWidth;el.classList.add('facefx-'+kind);
+ if(typeof react==='number')buzz(react===4?[30,60,30]:react===1?60:20);else buzz(kind==='nod'||kind==='pop'?18:12)}
 function goMom(){showAllSents();show('s-mom');const R=RES;
  ['#saysub','#tip','#soupnote','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
- const reveal=()=>{if(curScreen!=='s-mom')return;faceCanvas($('#momface'),R.react);faceFx($('#momface'),R.react);$('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+LINES[R.react];$('#saysub').textContent=R.sub;
+ const reveal=()=>{if(curScreen!=='s-mom')return;faceCanvas($('#momface'),R.react);faceFx($('#momface'),R.react===3?'nod':R.react);if(R.react===4)unlockFace('proud');if(R.react>=3)unlockFace('nod');
+  $('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+LINES[R.react];$('#saysub').textContent=R.sub;
   $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;$('#soupnote').innerHTML=R.soup?soupNoteHTML(R.soup):'';rememberMama(R);bookOnResult(R);
   const next=SV.mamaLesson;if(next) $('#tip').innerHTML+=`<span class="nm"><b>${next.market?'Next market:':'Next time:'}</b> ${next.brief||next.say}</span>`;
   if(!SV.seenMemory){SV.seenMemory=1;persist();$('#tip').innerHTML+='<span class="nmnote">💡 New: Mama remembers your pot. Look for the green <b>EXTRA</b> and orange <b>SCARCE</b> tags on the stalls.</span>'}
   say(LINES[R.react]+' '+R.tip);if(R.react===4)SFX.chime();else if(R.react===1)SFX.sad();results();
   };
- reveal();}
+ const squintFirst=R.react<=2&&!R.empty;
+ if(squintFirst){faceCanvas($('#momface'),'squint');faceFx($('#momface'),'squint');unlockFace('squint');MOM_MOOD='squint';$('#say').textContent='Let me taste that again.';$('#saysub').textContent='';setTimeout(reveal,SV.reduced?200:1100)}
+ else reveal();}
 function results(){const R=RES,n=M.n;const stars=1+(R.react>=3?1:0)+(R.react===4?1:0);R.dyk=pickDYK(R.ids);$('#dyk').innerHTML=`💡 <b>Did you know?</b> ${R.dyk}`;
  const left=M.relaxed?0:Math.max(0,M.dur-M.t),bonus=M.relaxed||R.empty||left<1?0:Math.round(left*3);const score=Math.round(R.H*1000)+bonus;R.score=score;R.stars=stars;R.bonus=bonus;
- const prev=SV.best[n],newBest=prev===undefined||score>prev;if(newBest)SV.best[n]=score;SV.stars[n]=Math.max(SV.stars[n]||0,stars);SV.faces[R.react]=1;if(stars>=2)SV.unlocked=Math.max(SV.unlocked,Math.min(3,n+1));persist();
+ const prev=SV.best[n],newBest=prev===undefined||score>prev;if(newBest)SV.best[n]=score;SV.stars[n]=Math.max(SV.stars[n]||0,stars);SV.faces[R.react]=1;if(R.react===4)SV.faces.proud=1;if(R.react>=3)SV.faces.nod=1;saveRunMemory(R);if(stars>=2)SV.unlocked=Math.max(SV.unlocked,Math.min(3,n+1));persist();
  const nextLocked=n<3&&isLocked(n+1);
  $('#resbox').innerHTML=`<div style="font-size:1.6rem">${starsHTML(stars)}</div><div><b>Score ${score}</b> · ${newBest?'<span class="pill">New best!</span>':`Best ${SV.best[n]}`}</div><small class="muted">${M.relaxed?'Relaxed mode: no clock, so no patience bonus.':R.empty?'No patience bonus for an empty pot.':bonus?`Includes Mama's patience bonus, +${bonus}: dinner was ready with ${Math.round(left)}s to spare, so she had time to sit down with tea ☕.`:'Dinner and Mama arrived together. No patience bonus, and that\'s fine.'} There's no fail, just Mama's face.</small>${nextLocked?`<div class="lockmsg" style="margin-top:6px">🔒 Get 2 ⭐ to unlock Level ${n+1}. Mama is patient, so try again anytime 😊<br><small class="muted">Or turn on Relaxed mode to open every level.</small></div>`:''}`;
  const inB=new Set(M.basket.map(b=>b.id)),val=i=>ING[i].pull+ING[i].taste+(ING[i].tier==='gold'?1.5:0);
@@ -1492,12 +1581,12 @@ function soupResult(){const S=SOUPC,sp=S.soups[SO.soup],P=SO.picks,its=sp.shelve
 function startTaste(){SO.phase='taste';$('#s-soup').classList.add('tasting');SO.busy=false;const R=soupResult();SO.res=R;SO.tasteT=now();SFX.chime();
  $('#sp-stir').hidden=true;$('#sp-skip').hidden=true;$('#sp-redo').hidden=false;$('#sp-serve').hidden=false;$('#spcards').innerHTML='';
  $('#spask').textContent='Mama tastes it';soupSay(SOUPC.taste);soupDots();
- faceCanvas($('#spface'),3);
+ mamaExpr('proud',null,'pop');faceCanvas($('#spface'),'proud');
  $('#sptaste').innerHTML=`<div class="dish">🍲 ${R.name}</div><div class="near">${R.label}</div><ul>${R.lines.map((l,i)=>`<li style="animation-delay:${i*180}ms">${l}</li>`).join('')}</ul>${R.echo.map(e=>`<div class="echo">💡 ${e}</div>`).join('')}`;
  soupLater(()=>{soupSay(SOUPC.after)},SV.reduced?200:900);}
 function redoSoup(){if(!SO)return;goSoup()}
 function endSoup(made){const R=made&&SO?SO.res:null;stopSoup();if(RES)RES.soup=R||null;SO=null;goMom()}
-$('#sp-skip').onclick=()=>endSoup(false);$('#sp-serve').onclick=()=>endSoup(true);$('#sp-redo').onclick=redoSoup;$('#sp-stir').onclick=doStir;
+$('#sp-skip').onclick=()=>{if(!SO||SO.leaving)return;SO.leaving=true;mamaExpr('side',"We'll have the fufu as it is, then.",'shake');if(SV.reduced)endSoup(false);else setTimeout(()=>endSoup(false),700)};$('#sp-serve').onclick=()=>endSoup(true);$('#sp-redo').onclick=redoSoup;$('#sp-stir').onclick=doStir;
 scv.addEventListener('pointerdown',()=>doStir());
 function soupNoteHTML(R){if(!R)return '';return `🍲 <b>Soup:</b> ${R.name}.<span class="mq">${SOUPC.after}</span>`}
 
@@ -1658,9 +1747,10 @@ function book(tab){const S=bookSections(),C=bookCount(),NEW=Object.assign({},SV.
     return it.on?`<div class="bentry">${nd(it.key)}<b>${it.f.t}</b>${it.f.note}</div>`:`<div class="bentry locked"><b>???</b>${it.f.ing&&ING[it.f.ing]?`Listen at the ${lcName(ING[it.f.ing].name)} stall.`:COUNTRY.words.listen}</div>`}).join('')}</div>`;}
   b.querySelector('#bk-x').onclick=()=>{closeModal();updBookBtn()};
   for(const it of sec.items)delete SV.bookNew[it.key];persist();},true);}
-function faces(){const names=['','A long silence. “Ah. My child.”','“So-so.”','A smile. “Good try, my child.”','A star. “Yes, my child, you listened.”'];
- modal(`<h2>👩🏾 Mama's faces <small class="muted">${[1,2,3,4].filter(r=>SV.faces[r]).length}/4</small></h2><div class="grid" id="fc"></div><button class="alt" id="fc-x" style="width:100%;margin-top:12px">Close</button>`,b=>{const G=b.querySelector('#fc');
- for(let r=1;r<=4;r++){const u=!!SV.faces[r],d=document.createElement('div');d.className='rcard center'+(u?'':' locked');const cv=document.createElement('canvas');cv.width=110;cv.height=110;cv.className='face';d.appendChild(cv);
+function faces(){const names={1:'A long silence. “Ah. My child.”',2:'“So-so.”',3:'A smile. “Good try, my child.”',4:'A star. “Yes, my child, you listened.”',proud:'A proud smile.',side:'A side-eye. “So soon?”',squint:'A squint. “Let me taste that again.”',nod:'A small nod. “That’s it.”'};
+ const keys=[1,2,3,4,'proud','side','squint','nod'];
+ modal(`<h2>👩🏾 Mama's faces <small class="muted">${keys.filter(r=>SV.faces[r]).length}/8</small></h2><div class="grid" id="fc"></div><button class="alt" id="fc-x" style="width:100%;margin-top:12px">Close</button>`,b=>{const G=b.querySelector('#fc');
+ for(const r of keys){const u=!!SV.faces[r],d=document.createElement('div');d.className='rcard center'+(u?'':' locked');const cv=document.createElement('canvas');cv.width=110;cv.height=110;cv.className='face';d.appendChild(cv);
   if(u)faceCanvas(cv,r);else{const c=cv.getContext('2d');c.fillStyle='#e8dccb';c.beginPath();c.arc(55,58,42,0,7);c.fill();tx(c,'?',55,60,40,'#fff',900)}
   const t=document.createElement('div');t.innerHTML=u?names[r]:'<span class="muted">Not seen yet</span>';d.appendChild(t);G.appendChild(d)}
  b.querySelector('#fc-x').onclick=closeModal;});}
@@ -1705,7 +1795,15 @@ window.FUFU={state:()=>({screen:curScreen,level:M&&M.n,basket:M?M.basket.map(b=>
  mom:(ids,S,water,first)=>{if(!M)return false;if(first)delete SV.seenMemory;M.basket=ids.map(id=>({id}));M.S=S;M.water=water;RES=evaluate();goMom();return true},
  soup:()=>SO&&{phase:SO.phase,soup:SO.soup,step:SO.step,stir:SO.stir,picks:Object.assign({},SO.picks),res:SO.res},soupCfg:()=>SOUPC,soupDemo:(ids,S,water)=>{if(!M)return false;M.basket=ids.map(id=>({id}));M.S=S;M.water=water;RES=evaluate();goSoup();return true},
  book:()=>bookCount(),openBook:t=>book(t),facts:()=>COUNTRY.helper.facts.map(f=>({id:f.id,ing:f.ing,say:f.say,note:f.note})),fact:id=>ajmFact(factFor(id)),land:()=>document.body.classList.contains('land'),country:()=>COUNTRY.id,
- market:(n)=>LEVELS[n].lanes.map(c=>({name:c.name,base:Object.assign({},c.pool),tuned:tunePool(c.pool,SV.mamaLesson)}))};
+ market:(n)=>LEVELS[n].lanes.map(c=>({name:c.name,base:Object.assign({},c.pool),tuned:tunePool(c.pool,SV.mamaLesson)})),
+ mood:()=>MOM_MOOD,exprList:()=>EXPR,memoryLine:()=>memoryLine(),
+ setMemory:(o)=>{SV.runMem=Object.assign({},o);persist();return memoryLine()},
+ previewMemory:()=>{if(curScreen!=='s-market'||!M)return '';M.hints=M.hints||{};M.hints.goal=1;return speakMemory()},
+ showExpr:(mood,line)=>{show('s-mom');['#saysub','#tip','#soupnote','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
+  faceCanvas($('#momface'),mood);faceFx($('#momface'),mood);unlockFace(mood);MOM_MOOD=mood;
+  $('#say').textContent=line||EXPR_SAY[mood]||'';$('#saysub').textContent='';return $('#say').textContent},
+ showTeach:()=>{show('s-cook');if(!CK)CK={taught:false,phase:null,done:false,beats:[],scores:[],fx:[],bi:800};startTeach();return true},
+ teach:()=>!!(CK&&CK.teach)};
 $('#s-title .pill').textContent=COUNTRY.pill;$('#ajmwho').textContent=COUNTRY.helper.who;
 goTitle();
 })();
