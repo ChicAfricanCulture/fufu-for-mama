@@ -928,7 +928,7 @@ const MEM_LINES={
  beat:"Last time the fufu was lumpy. Let's see today.",
  glue:"Last time it was a bit gluey. We'll go easy on the starch today.",
  sweet:"Last time it leaned a little sweet. Let's see today.",
- bean:"Last time we had bean flour in the pot. We'll keep that for breakfast today.",
+ bean:"Last time it needed a different flour. Let's see today.",
  tteok:"Last time the tteok made it chewy. We'll look for a softer starch today.",
  jelly:"Last time it set a little firm. Let's see today.",
  chewy:"Last time it came out chewy. Let's see today.",
@@ -1132,7 +1132,7 @@ function buy(l,t){const I=ING[t.id];
  SFX.coin();SFX.bounce();buzz(12);const fresh=!SV.recipes[t.id];SV.recipes[t.id]=1;if(fresh)SV.bookNew['ing:'+t.id]=1;persist();bookOnBuy(t.id);
  toast(`+ ${I.name} · ${wonT(I.price)}${pay.s>I.price?` · change ${won(pay.s-I.price)}`:''}${fresh?' · 📖 new card!':''}`);say(`Bought ${I.name}`);
  if(I.tier==='gold')mamaExpr('proud',null,'pop');else if(I.tier==='good')mamaExpr('nod',null,'nod');
- else if((I.tier==='wrong'||I.tier==='decoy')&&!M.fired.beanShow){M.fired.beanShow=1;mamaExpr('squint',I.tier==='wrong'?"Bean flour is for moin moin, my child. For swallow, look for yam or cassava.":"That one sets firm, my child. Look for a softer starch.",'pop')}
+ else if((I.tier==='wrong'||I.tier==='decoy')&&!M.fired.beanShow){M.fired.beanShow=1;mamaExpr('squint',I.tier==='wrong'?"Bean flour is for moin moin. For swallow, look for yam or cassava.":"That one sets firm. Look for a softer starch.",'pop')}
  renderBasket(M.basket.length-1);renderWallet();renderMeter();checkCombos(t.id);tut('buy');ajmAfterBuy(t.id);
  if(M.basket.length===3&&!M.fired.n3){M.fired.n3=1;setTimeout(()=>{if(M&&!M.ended&&M.basket.length<5)toast('Basket holds 5. You can Go cook anytime 🍲',3800)},1400)}
  if(M.basket.length>=5)setTimeout(()=>{if(M&&!M.ended)toast('Basket full! Tap Go cook 🍲',3000)},1300);}
@@ -1388,19 +1388,19 @@ function startRhythm(){const R=ROUNDS[CK.round];
  const t0=now()+300;CK.lead=[t0,t0+CK.bi];CK.beats=[];for(let i=0;i<BEATS;i++)CK.beats.push({t:t0+CK.bi*(2+i),j:null});CK.ticked=-1;say(`Round ${CK.round+1}: ${R.name}. ${R.hint}`);}
 const WIN=()=>Math.min(430,CK.bi*.49);
 function cookTap(){if(!CK||CK.done||CK.paused||CK.teach||CK.round>2||CK.phase==='water'||ROUNDS[CK.round].choice)return;ac();const tn=now();const R=ROUNDS[CK.round];CK.pest=1;
- if(tn<CK.beats[0].t-CK.bi*.5){SFX[R.sfx](.5);buzz(8);CK.fx.push({label:'Wait for the ring…',col:'#f2d8b8',t:tn});if(!CK.rushed){CK.rushed=1;mamaExpr('side','So soon? Wait for the ring, my child.','shake')}return}
+ if(tn<CK.beats[0].t-CK.bi*.5){SFX[R.sfx](.5);buzz(8);CK.fx.push({label:'Wait for the ring…',col:'#f2d8b8',t:tn});if(!CK.rushed){CK.rushed=1;mamaExpr('side','So soon? Wait for the ring.','shake')}return}
  let best=null,bd=1e9;for(const b of CK.beats){if(b.j!==null)continue;const dd=Math.abs(tn-b.t);if(dd<bd){bd=dd;best=b}}
  if(best&&bd<=WIN()){const sc=bd<=200?1:bd<=350?.8:.55;best.j=sc;SFX[R.sfx](sc===1?1.3:sc>=.8?.95:.65);buzz(sc===1?30:sc>=.8?18:10);CK.shake=sc===1?1:sc>=.8?.5:.2;CK.scores.push(sc);CK.fx.push({label:sc===1?'Perfect!':sc>=.8?'Good':'Close',col:sc===1?'#7CFC9A':sc>=.8?'#ffe066':'#ffb366',t:tn});
   if(sc===1)mamaExpr('nod',"That's it.",'nod');else if(sc>=.8&&!CK.goodOnce){CK.goodOnce=1;mamaExpr('nod',null,'nod')}}
- else{SFX[R.sfx](.45);buzz(8);CK.extra++;if(!CK.taught)startTeach();else{CK.fx.push({label:'With me…',col:'#ffb366',t:tn});if(!CK.rushed){CK.rushed=1;mamaExpr('side','Easy, my child. Wait for the ring.','shake')}}}}
+ else{SFX[R.sfx](.45);buzz(8);CK.extra++;if(!CK.taught)startTeach();else{CK.fx.push({label:'With me…',col:'#ffb366',t:tn});if(!CK.rushed){CK.rushed=1;mamaExpr('side','Easy. Wait for the ring.','shake')}}}}
 ccv.addEventListener('pointerdown',e=>{e.preventDefault();cookTap();});
 document.addEventListener('keydown',e=>{if(curScreen==='s-cook'&&(e.code==='Space'||e.code==='Enter')&&!$('#modal').classList.contains('on')&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){e.preventDefault();cookTap()}if(e.code==='Escape'&&curScreen==='s-market'){if(M&&M.info)closeInfo();else pause()}if((e.code==='Enter'||e.code==='Space')&&document.activeElement===$('#mbubble')){e.preventDefault();chatHistory()}});
 function cookPause(){CK.paused=true;const pt=now();modal(`<h2>Paused</h2><p>The pot can wait a moment.</p><button class="gold" id="cp" style="width:100%">Resume</button>`,b=>b.querySelector('#cp').onclick=()=>{closeModal();const sh=now()-pt;CK.beats.forEach(x=>x.t+=sh);CK.lead=CK.lead.map(x=>x+sh);CK.paused=false;});}
 function smoothNow(){const judged=CK.scores.length;const r=judged?clamp(CK.scores.reduce((a,b)=>a+b,0)/judged-.03*CK.extra,0,1):1;return CK.water==='all'?Math.min(r,.45):r;}
 function startTeach(){if(!CK||CK.taught||CK.phase==='water'||CK.done)return;CK.taught=true;CK.teach=true;CK.teachT=now();CK.hold=now();
- mamaExpr('nod','Watch my hand, my child. Tap when the ring meets the circle.','nod');
+ mamaExpr('nod','Watch my hand. Tap when the ring meets the circle.','nod');
  const box=$('#teach');box.hidden=false;box.className='teach on';
- box.innerHTML='<canvas id="tface" width="52" height="52" aria-hidden="true"></canvas><div class="txt">Watch my hand, my child.<small>Tap when the ring meets the circle.</small></div>';
+ box.innerHTML='<canvas id="tface" width="52" height="52" aria-hidden="true"></canvas><div class="txt">Watch my hand.<small>Tap when the ring meets the circle.</small></div>';
  faceCanvas($('#tface'),'nod');SFX.ping()}
 function endTeach(){if(!CK||!CK.teach)return;const sh=now()-CK.hold;CK.beats.forEach(x=>{if(x.j===null)x.t+=sh});if(CK.lead)CK.lead=CK.lead.map(x=>x+sh);CK.teach=false;$('#teach').className='teach';$('#teach').hidden=true}
 function cookLoop(){if(!CK||CK.done)return;const tn=now();

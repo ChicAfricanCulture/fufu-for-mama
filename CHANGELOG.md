@@ -11,7 +11,7 @@ GamePix has v1.5 (it is in review). When the monthly bundle goes up (v1.6, v1.7 
 - **A new Soups page in the Recipe book (v1.7).** Two soups and 15 soup ingredients to unlock.
 - **Mama's closing tip changed (v1.7).** When she gives you a star, she now asks you to try both soups.
 - **Mama's expressions (v1.8).** She has a proud smile, a side-eye if you rush or skip, a "taste it again" squint, and a small nod when you get it right. You can collect them in Mama's faces.
-- **Mama remembers your last pot (v1.8).** The next time you play, she might say "Last time the fufu was lumpy. Let's see today." A warm line if you make a few good pots in a row. Never shaming.
+- **Mama remembers your last pot (v1.8).** The next time you play, she might say "Last time the fufu was lumpy. Let's see today." A warm line if you make a few good pots in a row. Never shaming. "My child" is saved for a few special lines, like when she is proud of you.
 - **Mama teaches by showing (v1.8).** If a step goes sideways, she takes the cup or the pestle and shows you, instead of a "wrong" message. No fail screens, and still no extra timers.
 - **Korea is now a template (v1.6).** The market, prices, helper and facts are built so new countries can be added. The game plays the same.
 - **Wide screens (v1.6).** On a computer or a wide frame, the market sits on the left and your basket, meter and Mama sit on the right. Cooking and the result screen use the width too.
@@ -23,8 +23,8 @@ GamePix has v1.5 (it is in review). When the monthly bundle goes up (v1.6, v1.7 
 
 - Mama has four new expressions, drawn in the same style as her other faces, and readable on a phone: a proud smile, a side-eye, a "taste it again" squint, and a small approving nod.
 - She uses them while you play. A proud smile when you pick a gold ingredient or finish the soup. A nod when you hit the beat or add water a little at a time. A side-eye if you rush the pounding, cook too soon, or skip the soup. A squint when she wants to taste again, or when she shows you a gentler way.
-- After a round, she remembers the pot (saved on your device). Next time she may say a short, kind line about last time, and a warm line if you make two or more good pots in a row. It never shames you.
-- If a cooking step goes sideways, Mama teaches by showing. A missed beat and she takes the pestle: "Watch my hand, my child." Water all at once and she takes the cup: "A little at a time, like this." There is still no fail screen and no new timer.
+- After a round, she remembers the pot (saved on your device). Next time she may say a short, kind line about last time, and a warm line if you make two or more good pots in a row. It never shames you. "My child" is saved for a few special lines, like when she is proud of you.
+- If a cooking step goes sideways, Mama teaches by showing. A missed beat and she takes the pestle: "Watch my hand." Water all at once and she takes the cup: "A little at a time, like this." There is still no fail screen and no new timer.
 - The four result faces, the soup step, Settings, the recipe book and all v1.7 behavior are unchanged.
 
 ## v1.7: the soup step (Dec 2, 2026)
