@@ -2,6 +2,10 @@
 
 Plain words, for players. Newest first.
 
+## v1.9.1: visitor counter (Dec 4, 2026)
+
+- Added the same GoatCounter visitor counter your other games use, so plays show up on the dashboard. GitHub plays show as /fufu-for-mama/ and itch.io plays as /fufu-for-mama-itch. No change to gameplay.
+
 ## v1.9: Mama hides her disappointment (Dec 4, 2026)
 
 Released on itch.io and GitHub Pages only. GamePix stays on its current version until the January bundle, so this is a chance to see how players react before it goes there.
