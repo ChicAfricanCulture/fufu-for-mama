@@ -22,8 +22,8 @@ Open `index.html` in any modern browser, on a phone or a computer. It's one file
 6. **Taste test.** You get sentences, not stat bars. Your ingredients decide the *pull* (stretch) and the *taste*, and they matter most. Your technique and the ingredients' own texture decide the *smoothness*.
 7. **Make the soup (v1.7).** Fufu is never eaten alone. Pick egusi or okra, then choose the body, the depth, the greens and the heat from the same market, and stir three times. Mama names your soup and tells you how it compares to home. It never changes your stars, and you can skip it or turn it off in Settings.
 8. **Serve Mama.** She has four reactions, and every one comes with a gentle, accurate tip:
-   1. A long silence. "Ah. My child."
-   2. "So-so."
+   1. The worst result (v1.9): Mama never says she dislikes it. Her face goes hope, falter, polite smile, then flat. She says nothing, or just "I'm not hungry, you go ahead and eat," and quietly takes the pot to the sink to wash it. The silent and the spoken version take turns.
+   2. A middle result (v1.9): the same hope, falter, polite smile, and one polite line: "Thank you for cooking."
    3. A smile. "Good try, my child."
    4. A star. "Yes, my child, you listened."
 
@@ -43,7 +43,7 @@ Open `index.html` in any modern browser, on a phone or a computer. It's one file
 - A **retry hook** that lists what you missed (the good ingredients that went by, and swap ideas)
 - A **shareable result card** drawn on a canvas, downloadable as a PNG
 - A **recipe book** of 17 ingredient fact cards, each unlocked by buying that ingredient
-- A **collection of Mama's faces** (four result faces, plus a proud smile, a side-eye, a squint and a nod in v1.8)
+- A **collection of Mama's faces** (a proud smile, a side-eye, a squint and a nod in v1.8, and a falter, a polite smile and a quiet flat face in v1.9)
 - **Relaxed mode** (no clock), a **reduced-motion** toggle (it follows your OS setting by default), and **mute**
 - Progress saved in `localStorage`
 - A portrait, phone-first layout using pointer events. The keyboard works too: Space/Enter while cooking, Esc to pause.
@@ -60,6 +60,16 @@ Open `index.html` in any modern browser, on a phone or a computer. It's one file
 | Decoys | tteok (pounded, but sets firm and chewy), regular potato |
 
 Tapioca starch *is* cassava starch, but on its own it's gummy ("Close, but too gluey"). Chik is called kudzu starch, not arrowroot.
+
+## What's new in v1.9
+
+- **Mama hides her disappointment.** When a pot is poor, her face goes hope, then a small falter, then a polite smile. She never says the dish is bad and never scolds.
+- **A middle result** ends on the polite smile with one neutral line: "Thank you for cooking."
+- **The worst result** ends on a quiet, flat face. Mama says nothing, or "I'm not hungry, you go ahead and eat," and quietly takes the pot to the sink to wash it (a small picture of the pot and a cloth). The two versions alternate, so you can feel which lands better.
+- **Her tip on that screen is now a "Cooking note"** so it reads as help, not as Mama talking.
+- **Good and great results are unchanged:** still warm and proud, with the star.
+- **Mama's faces** has three new faces (the falter, the polite smile and the flat face), 9 in all. Reduced motion skips the sequence and shows the last face straight away.
+- Mama still remembers your last pot, and Korea levels 1 to 3 play the same.
 
 ## What's new in v1.8
 

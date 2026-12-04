@@ -179,7 +179,21 @@ body.land.big .water{width:clamp(240px,32%,560px)}
 @keyframes fflash{0%{filter:brightness(1.5) drop-shadow(0 0 14px #ffd23f)}100%{filter:none}}
 @keyframes fnod{0%,100%{transform:none}22%{transform:translateY(5px) rotate(5deg)}48%{transform:none}70%{transform:translateY(4px) rotate(3deg)}}
 .facefx-pop{animation:fpop .55s ease-out}.facefx-shake{animation:fshake .5s ease-out}.facefx-nod{animation:fnod .7s ease-in-out;transform-origin:50% 80%}
-.reduced .facefx-pop,.reduced .facefx-shake,.reduced .facefx-nod{animation:fflash .5s ease-out}
+/* v1.9: the small sink when hope slips (no shake, no flash) and the pot Mama quietly washes */
+@keyframes fsink{0%,100%{transform:none}40%{transform:translateY(5px) scale(.985)}}
+.facefx-sink{animation:fsink .6s ease-in-out}
+.potact{display:none;justify-content:center;margin-top:2px}
+.potact.on{display:flex;animation:potin .7s ease-out both}
+@keyframes potin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.potact svg{width:150px;height:auto;max-width:100%}
+.potact .cloth,.potact .sud{transform-box:fill-box;transform-origin:center}
+.potact .cloth{animation:wipe 1.5s ease-in-out infinite alternate}
+@keyframes wipe{from{transform:translate(-16px,3px) rotate(-8deg)}to{transform:translate(16px,-3px) rotate(8deg)}}
+.potact .sud{animation:sud 2.6s ease-in infinite;opacity:0}
+@keyframes sud{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-20px);opacity:0}}
+.reduced .potact.on{animation:none}.reduced .potact .cloth,.reduced .potact .sud{animation:none}.reduced .potact .sud{opacity:.8}
+@media (max-height:560px){.potact svg{width:84px}}
+.reduced .facefx-pop,.reduced .facefx-shake,.reduced .facefx-nod,.reduced .facefx-sink{animation:fflash .5s ease-out}
 #mface,#spface,#cface,#tface{width:44px;height:44px;flex:none;border-radius:50%}
 #s-cook .bubble{background:#4a2e1e;color:#fff;border:1px solid #6a4430;box-shadow:0 2px 0 #1a0e08;min-height:48px}
 #s-cook .bubble .who{color:#f5c518}
@@ -370,7 +384,7 @@ body.land.big #s-soup .sphead,body.land.big #s-soup .spside{zoom:var(--z,1)}
  <section id="s-mom" class="screen" aria-label="Mama's reaction">
   <div class="momleft"><div class="momhead"><canvas id="momface" class="face" width="220" height="220" aria-hidden="true" style="margin-top:30px"></canvas>
   <div class="momtxt"><div class="say" id="say" aria-live="polite"></div>
-  <div class="sub" id="saysub"></div></div></div>
+  <div class="sub" id="saysub"></div><div class="potact" id="potact" aria-hidden="true"></div></div></div>
   <div class="row actions"><button id="b-retry" class="alt grow">Try again</button><button id="b-next" class="grow">Next level</button></div>
   <div class="row sharerow"><button id="b-share" class="gold grow">Share card</button><button id="b-home" class="alt grow">Menu</button></div></div>
   <div class="momright"><div class="tip" id="tip"></div>
@@ -906,6 +920,15 @@ function drawMom(c,cx,cy,r,mood){c.save();c.translate(cx,cy);const s=r/100;c.sca
  else if(mood==='nod'){dt(c,[[-24,4,6.2],[24,4,6.2]],eye);dt(c,[[-22,2,2],[26,2,2]],'#fff');
   sp(c,'M-36 -16 C-28 -20 -18 -20 -12 -16','#2a170c',5);sp(c,'M12 -16 C18 -20 28 -20 36 -16','#2a170c',5);
   sp(c,'M-16 38 C-6 48 6 48 16 38','#3a1a0e',5);el(c,-34,22,8,5,0,'rgba(230,90,90,.28)');el(c,34,22,8,5,0,'rgba(230,90,90,.28)');}
+ else if(mood==='hope'){dt(c,[[-24,3,6.5],[24,3,6.5]],eye);dt(c,[[-22,1,2],[26,1,2]],'#fff');
+  sp(c,'M-36 -20 C-28 -27 -18 -27 -12 -22','#2a170c',5);sp(c,'M12 -22 C18 -27 28 -27 36 -20','#2a170c',5);
+  sp(c,'M-12 38 C-4 44 4 44 12 38','#3a1a0e',5);}
+ else if(mood==='polite'){dt(c,[[-24,5,5.5],[24,5,5.5]],eye);
+  sp(c,'M-36 -12 C-28 -17 -20 -16 -12 -11','#2a170c',5);sp(c,'M12 -11 C20 -16 28 -17 36 -12','#2a170c',5);
+  sp(c,'M-19 40 C-8 46 8 46 19 40','#3a1a0e',4.5);sp(c,'M-19 40 L-22 37','#3a1a0e',3.5);sp(c,'M19 40 L22 37','#3a1a0e',3.5);}
+ else if(mood==='flat'){dt(c,[[-24,7,5.5],[24,7,5.5]],eye);
+  sp(c,'M-34 -13 L-14 -13','#2a170c',5);sp(c,'M14 -13 L34 -13','#2a170c',5);
+  sp(c,'M-12 43 L12 43','#3a1a0e',4.5);}
  else{dt(c,[[-24,4,6],[24,4,6]],eye);sp(c,'M-16 40 C-6 46 6 46 16 40','#3a1a0e',5);}
  c.restore();}
 function faceCanvas(cv,mood){const d=DPR();if(!cv._w){cv._w=cv.width;cv._h=cv.height;cv.style.width=cv._w+'px';cv.style.height=cv._h+'px';cv.width=cv._w*d;cv.height=cv._h*d;cv._d=d}
@@ -916,7 +939,7 @@ const EXPR=['proud','side','squint','nod'];
 const EXPR_SAY={proud:'I\'m proud of you, my child.',side:'So soon?',squint:'Let me taste that again.',nod:"That's it."};
 let MOM_MOOD=0;
 function momCanvas(){if(curScreen==='s-cook')return $('#cface');if(curScreen==='s-soup')return $('#spface');if(curScreen==='s-mom')return $('#momface');if(curScreen==='s-market')return $('#mface');return $('#titleface')}
-function fxKind(react){if(react==='nod')return 'nod';if(react==='proud'||react==='pop'||react==='squint'||(typeof react==='number'&&react>=3))return 'pop';return 'shake'}
+function fxKind(react){if(react==='nod')return 'nod';if(react==='sink')return 'sink';if(react==='proud'||react==='pop'||react==='squint'||(typeof react==='number'&&react>=3))return 'pop';return 'shake'}
 function unlockFace(mood){if(mood===0||mood==null)return;if(!SV.faces[mood]){SV.faces[mood]=1;persist()}}
 function mamaExpr(mood,line,fx){MOM_MOOD=mood;const cv=momCanvas();if(cv){faceCanvas(cv,mood);faceFx(cv,fx||mood);unlockFace(mood)}
  if(line){if(curScreen==='s-cook'&&$('#ctxt')){$('#ctxt').textContent=line;say('Mama: '+line)}else if(curScreen==='s-soup')soupSay(line);else if(curScreen==='s-market')mamaText(line)}}
@@ -1498,7 +1521,15 @@ function evaluate(){const B=M.basket.map(b=>b.id),S=M.S===undefined?1:M.S,water=
  Object.assign(R,{H,react,P,T,Q,W,distinct,top,lines:L,sub,tip,domDiff,lesson});return R;}
 
 /* ================= TASTE / MAMA / RESULTS ================= */
-let RES=null;const LINES=['','Ah. My child.','So-so.','Good try, my child.','Yes, my child, you listened.'];
+let RES=null;const LINES=['','','Thank you for cooking.','Good try, my child.','Yes, my child, you listened.'];
+/* v1.9: poor results never say the dish is bad. Medium: a hiding face and one polite line.
+   Worst: silence or one soft line, and Mama quietly takes the pot to wash it. The two versions alternate (saved on the device). */
+const WORST_SAY="I'm not hungry, you go ahead and eat.";
+const WORST_SUB={line:'(She quietly takes the pot to the sink to wash it.)',silent:'(Mama says nothing. She quietly takes the pot to the sink to wash it.)'};
+let WORST_FORCE=null,momTok=0,momT=[],momPending=null;const MOMLOG=[];
+function worstVariant(){if(WORST_FORCE)return WORST_FORCE;return (SV.hushN||0)%2?'silent':'line'}
+function flushMom(){const f=momPending;momPending=null;momT.forEach(clearTimeout);momT=[];if(f)f()}
+const POT_SVG='<svg viewBox="0 0 150 84" aria-hidden="true"><ellipse cx="75" cy="76" rx="52" ry="6" fill="rgba(0,0,0,.12)"/><path d="M26 34 H124 V58 A16 16 0 0 1 108 74 H42 A16 16 0 0 1 26 58 Z" fill="#7b7f89" stroke="#3d4048" stroke-width="3"/><ellipse cx="75" cy="34" rx="49" ry="8" fill="#a7abb4" stroke="#3d4048" stroke-width="3"/><ellipse cx="75" cy="35" rx="40" ry="5" fill="#4d5058"/><path d="M26 42 C12 40 12 52 26 52" fill="none" stroke="#3d4048" stroke-width="4" stroke-linecap="round"/><path d="M124 42 C138 40 138 52 124 52" fill="none" stroke="#3d4048" stroke-width="4" stroke-linecap="round"/><rect class="cloth" x="56" y="46" width="40" height="18" rx="6" fill="#f2c14e" stroke="#9a7400" stroke-width="2"/><circle class="sud" cx="46" cy="30" r="5" fill="#fff" stroke="#9fb7c9" stroke-width="1.5"/><circle class="sud" style="animation-delay:.9s" cx="86" cy="26" r="4" fill="#fff" stroke="#9fb7c9" stroke-width="1.5"/><circle class="sud" style="animation-delay:1.7s" cx="108" cy="30" r="5.5" fill="#fff" stroke="#9fb7c9" stroke-width="1.5"/></svg>';
 let tasteT=[];
 function addSent(l){const box=$('#sents');if([...box.children].some(d=>d.textContent===l))return;const d=document.createElement('div');d.className='sent';d.textContent=l;box.appendChild(d)}
 function showAllSents(){tasteT.forEach(clearTimeout);tasteT=[];if(RES)RES.lines.forEach(addSent)}
@@ -1510,19 +1541,29 @@ function drawPlate(cv){const d=DPR();if(!cv._w){cv._w=300;cv._h=190;cv.style.wid
  if(!RES.empty)drawDough(c,140,112,60,40,doughColor(),Math.round((1-RES.S)*7));
  else{sp(c,'M125 110 C115 90 135 80 125 60','rgba(150,130,110,.5)',3);sp(c,'M158 110 C148 90 168 80 158 60','rgba(150,130,110,.5)',3)}
  el(c,258,150,34,12,0,'#7a3b12');el(c,258,146,30,9,0,RES.empty?'#c9b9a3':'#d4881a');}
-function faceFx(el,react){if(!el)return;const kind=fxKind(react);el.classList.remove('facefx-pop','facefx-shake','facefx-nod');void el.offsetWidth;el.classList.add('facefx-'+kind);
- if(typeof react==='number')buzz(react===4?[30,60,30]:react===1?60:20);else buzz(kind==='nod'||kind==='pop'?18:12)}
-function goMom(){showAllSents();show('s-mom');const R=RES;
- ['#saysub','#tip','#soupnote','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');
- const reveal=()=>{if(curScreen!=='s-mom')return;faceCanvas($('#momface'),R.react);faceFx($('#momface'),R.react===3?'nod':R.react);if(R.react===4)unlockFace('proud');if(R.react>=3)unlockFace('nod');
-  $('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+LINES[R.react];$('#saysub').textContent=R.sub;
-  $('#tip').innerHTML='<b>Mama\'s tip:</b> '+R.tip;$('#soupnote').innerHTML=R.soup?soupNoteHTML(R.soup):'';rememberMama(R);bookOnResult(R);
+function faceFx(el,react){if(!el)return;const kind=fxKind(react);el.classList.remove('facefx-pop','facefx-shake','facefx-nod','facefx-sink');void el.offsetWidth;el.classList.add('facefx-'+kind);
+ if(kind==='sink')return;if(typeof react==='number')buzz(react===4?[30,60,30]:react===1?60:20);else buzz(kind==='nod'||kind==='pop'?18:12)}
+function goMom(){showAllSents();show('s-mom');const R=RES;momTok++;const tok=momTok;momT.forEach(clearTimeout);momT=[];momPending=null;MOMLOG.length=0;
+ ['#saysub','#tip','#soupnote','#resbox','#missed','#dyk','#potact'].forEach(s=>$(s).innerHTML='');$('#potact').classList.remove('on');
+ const poor=R.react<=2,worst=R.react===1&&!R.empty,mface=m=>{MOMLOG.push(m);faceCanvas($('#momface'),m);MOM_MOOD=m};
+ const reveal=()=>{momPending=null;if(curScreen!=='s-mom')return;
+  let face=R.react,fx=R.react===3?'nod':R.react,said=LINES[R.react],sub=R.sub,variant='',tipLabel="Mama's tip:";
+  if(worst){variant=worstVariant();SV.hushN=(SV.hushN||0)+1;face='flat';fx=null;said=variant==='silent'?'…':WORST_SAY;sub=WORST_SUB[variant];tipLabel='Cooking note:';unlockFace('polite');unlockFace('flat')}
+  else if(R.empty){face='polite';fx=null;said="It's all right.";unlockFace('polite')}
+  else if(R.react===2){face='polite';fx=null;unlockFace('polite')}
+  mface(face);if(fx!==null)faceFx($('#momface'),fx);if(R.react===4)unlockFace('proud');if(R.react>=3)unlockFace('nod');
+  $('#say').textContent=(R.react===4?'⭐ ':R.react===3?'😊 ':'')+said;$('#saysub').textContent=sub;
+  if(worst){$('#potact').innerHTML=POT_SVG;$('#potact').classList.add('on')}
+  $('#tip').innerHTML='<b>'+tipLabel+'</b> '+R.tip;$('#soupnote').innerHTML=R.soup?soupNoteHTML(R.soup):'';rememberMama(R);bookOnResult(R);
   const next=SV.mamaLesson;if(next) $('#tip').innerHTML+=`<span class="nm"><b>${next.market?'Next market:':'Next time:'}</b> ${next.brief||next.say}</span>`;
   if(!SV.seenMemory){SV.seenMemory=1;persist();$('#tip').innerHTML+='<span class="nmnote">💡 New: Mama remembers your pot. Look for the green <b>EXTRA</b> and orange <b>SCARCE</b> tags on the stalls.</span>'}
-  say(LINES[R.react]+' '+R.tip);if(R.react===4)SFX.chime();else if(R.react===1)SFX.sad();results();
+  say((worst?(variant==='silent'?'Mama says nothing. '+sub+' ':said+' '+sub+' '):said+' ')+R.tip);if(R.react===4)SFX.chime();results();
   };
- const squintFirst=R.react<=2&&!R.empty;
- if(squintFirst){faceCanvas($('#momface'),'squint');faceFx($('#momface'),'squint');unlockFace('squint');MOM_MOOD='squint';$('#say').textContent='Let me taste that again.';$('#saysub').textContent='';setTimeout(reveal,SV.reduced?200:1100)}
+ /* poor result with a real pot: hope, a falter, a polite smile, and (worst only) flat. Reduced motion skips straight to the last face. */
+ if(poor&&!R.empty&&!SV.reduced){const steps=worst?[['hope'],[2,'sink'],['polite'],['flat']]:[['hope'],[2,'sink'],['polite']],gap=550;
+  $('#say').textContent='';
+  steps.forEach((s,i)=>momT.push(setTimeout(()=>{if(tok!==momTok||curScreen!=='s-mom')return;mface(s[0]);if(s[1])faceFx($('#momface'),s[1]);if(s[0]==='polite')unlockFace('polite');if(s[0]===2)unlockFace(2)},i*gap)));
+  momPending=reveal;momT.push(setTimeout(()=>{if(tok===momTok)flushMom()},(steps.length-1)*gap+(worst?450:350)))}
  else reveal();}
 function results(){const R=RES,n=M.n;const stars=1+(R.react>=3?1:0)+(R.react===4?1:0);R.dyk=pickDYK(R.ids);$('#dyk').innerHTML=`💡 <b>Did you know?</b> ${R.dyk}`;
  const left=M.relaxed?0:Math.max(0,M.dur-M.t),bonus=M.relaxed||R.empty||left<1?0:Math.round(left*3);const score=Math.round(R.H*1000)+bonus;R.score=score;R.stars=stars;R.bonus=bonus;
@@ -1649,22 +1690,22 @@ function drawServe(c,t,np){const R=SO.res,P=SO.picks;
  drawSteam(c,[80,102,124],126,t,4);drawSteam(c,[200,218],128,t,2);}
 function soupLoop(){if(curScreen!=='s-soup'||!SO)return;drawSoup();soupRaf=requestAnimationFrame(soupLoop)}
 $('#b-serve').onclick=()=>{if(soupOn()&&RES&&!RES.empty)goSoup();else goMom()};
-$('#b-retry').onclick=()=>startLevel(M.n);
-$('#b-next').onclick=()=>{const n=Math.min(3,M.n+1);isLocked(n)?lockCard(n):levelCard(n)};
-$('#b-home').onclick=goTitle;
+$('#b-retry').onclick=()=>{flushMom();startLevel(M.n)};
+$('#b-next').onclick=()=>{flushMom();const n=Math.min(3,M.n+1);isLocked(n)?lockCard(n):levelCard(n)};
+$('#b-home').onclick=()=>{flushMom();goTitle()};
 const GAME_URL='https://chicafricanculture.github.io/fufu-for-mama/';
 function shareText(){const R=RES,n=M.n,st='⭐'.repeat(R.stars)||'0 stars';
- const pre=['','Mama went very quiet… 😶','Mama said “So-so.” 😐','Mama smiled: “Good try, my child.” 😊','Mama gave me a star! 🌟 “Yes, my child, you listened.”'][R.react]||'';
+ const pre=['','Mama quietly took the pot to wash it. 🫕','Mama smiled politely: “Thank you for cooking.” 🙂','Mama smiled: “Good try, my child.” 😊','Mama gave me a star! 🌟 “Yes, my child, you listened.”'][R.react]||'';
  return `${pre} I scored ${R.score} (${st}) on Level ${n} of Fufu for Mama, ${COUNTRY.shareLine}. What's your fufu? #FufuForMama`;}
 function dataUrlToFile(url,name){try{const [h,b64]=url.split(','),mime=(h.match(/data:([^;]+)/)||[])[1]||'image/png',bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
  return new File([u],name,{type:mime})}catch(e){return null}}
 function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>legacyCopy(t));return Promise.resolve(legacyCopy(t))}
 function legacyCopy(t){try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 function openOut(u){const w=window.open(u,'_blank','noopener,noreferrer');if(w)try{w.opener=null}catch(e){}}
-$('#b-share').onclick=()=>{const url=shareCard(),txt=shareText(),file=url?dataUrlToFile(url,'fufu-for-mama-result.png'):null;
+$('#b-share').onclick=()=>{flushMom();const url=shareCard(),txt=shareText(),file=url?dataUrlToFile(url,'fufu-for-mama-result.png'):null;
  const canFiles=!!(file&&navigator.canShare&&navigator.share&&(()=>{try{return navigator.canShare({files:[file]})}catch(e){return false}})());
  const canText=!!navigator.share;
- modal(`<h2>Your result card</h2><div class="share"><img alt="Result card: Mama said ${LINES[RES.react]}" src="${url}"></div>
+ modal(`<h2>Your result card</h2><div class="share"><img alt="Result card: ${RES.react===1?'Mama quietly took the pot to wash it':'Mama said '+LINES[RES.react]}" src="${url}"></div>
  <div class="shbtns">${canFiles||canText?`<button class="gold" id="sh-go">📤 Share${canFiles?' card':''}…</button>`:''}
  <button class="xbtn" id="sh-xp" aria-label="Post on X (opens a new tab)">𝕏 Post on X</button>
  <button class="fbbtn" id="sh-fb" aria-label="Share on Facebook (opens a new tab)">f Facebook</button>
@@ -1687,7 +1728,7 @@ function shareCard(){const R=RES,cv=document.createElement('canvas');cv.width=12
  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#7a2e12';c.font=`900 64px ${FONT}`;c.fillText('Fufu for Mama',56,108);
  c.fillStyle='#5a3b22';c.font=`700 28px ${FONT}`;c.fillText(`Level ${M.n} · ${LEVELS[M.n].title}${M.relaxed?' · Relaxed':''}`,58,150);
  const line=LINES[R.react];rr(c,56,178,690,116,24);c.fillStyle='#fff';c.fill();c.fillStyle='#7a2e12';
- let fs=46;c.font=`900 ${fs}px ${FONT}`;const q=`Mama said: “${line}”`;while(c.measureText(q).width>650&&fs>26){fs-=2;c.font=`900 ${fs}px ${FONT}`}c.fillText(q,80,250+fs*.2);
+ let fs=46;c.font=`900 ${fs}px ${FONT}`;const q=R.react===1?'Mama quietly took the pot to wash.':`Mama said: “${line}”`;while(c.measureText(q).width>650&&fs>26){fs-=2;c.font=`900 ${fs}px ${FONT}`}c.fillText(q,80,250+fs*.2);
  for(let i=0;i<3;i++)drawStar(c,92+i*70,356,28,i<R.stars?'#f5c518':'#e2d6c4',i<R.stars?'#8a6a00':'#c8b8a2',3);
  c.fillStyle='#2b1a10';c.font=`800 34px ${FONT}`;c.fillText(`Score ${R.score}`,310,368);
  const B=M.basket.map(b=>b.id);if(B.length)B.forEach((id,i)=>{c.save();c.translate(58+i*124,412);c.scale(1.08,1.08);drawTile(c,id,'none');c.restore()});
@@ -1747,9 +1788,9 @@ function book(tab){const S=bookSections(),C=bookCount(),NEW=Object.assign({},SV.
     return it.on?`<div class="bentry">${nd(it.key)}<b>${it.f.t}</b>${it.f.note}</div>`:`<div class="bentry locked"><b>???</b>${it.f.ing&&ING[it.f.ing]?`Listen at the ${lcName(ING[it.f.ing].name)} stall.`:COUNTRY.words.listen}</div>`}).join('')}</div>`;}
   b.querySelector('#bk-x').onclick=()=>{closeModal();updBookBtn()};
   for(const it of sec.items)delete SV.bookNew[it.key];persist();},true);}
-function faces(){const names={1:'A long silence. “Ah. My child.”',2:'“So-so.”',3:'A smile. “Good try, my child.”',4:'A star. “Yes, my child, you listened.”',proud:'A proud smile.',side:'A side-eye. “So soon?”',squint:'A squint. “Let me taste that again.”',nod:'A small nod. “That’s it.”'};
- const keys=[1,2,3,4,'proud','side','squint','nod'];
- modal(`<h2>👩🏾 Mama's faces <small class="muted">${keys.filter(r=>SV.faces[r]).length}/8</small></h2><div class="grid" id="fc"></div><button class="alt" id="fc-x" style="width:100%;margin-top:12px">Close</button>`,b=>{const G=b.querySelector('#fc');
+function faces(){const names={2:'A falter. Hope slipping for a moment.',polite:'A polite smile. “Thank you for cooking.”',flat:'Quiet and flat. “I’m not hungry, you go ahead and eat.”',3:'A smile. “Good try, my child.”',4:'A star. “Yes, my child, you listened.”',proud:'A proud smile.',side:'A side-eye. “So soon?”',squint:'A squint. “Let me taste that again.”',nod:'A small nod. “That’s it.”'};
+ const keys=[2,3,4,'proud','side','squint','nod','polite','flat'];
+ modal(`<h2>👩🏾 Mama's faces <small class="muted">${keys.filter(r=>SV.faces[r]).length}/${keys.length}</small></h2><div class="grid" id="fc"></div><button class="alt" id="fc-x" style="width:100%;margin-top:12px">Close</button>`,b=>{const G=b.querySelector('#fc');
  for(const r of keys){const u=!!SV.faces[r],d=document.createElement('div');d.className='rcard center'+(u?'':' locked');const cv=document.createElement('canvas');cv.width=110;cv.height=110;cv.className='face';d.appendChild(cv);
   if(u)faceCanvas(cv,r);else{const c=cv.getContext('2d');c.fillStyle='#e8dccb';c.beginPath();c.arc(55,58,42,0,7);c.fill();tx(c,'?',55,60,40,'#fff',900)}
   const t=document.createElement('div');t.innerHTML=u?names[r]:'<span class="muted">Not seen yet</span>';d.appendChild(t);G.appendChild(d)}
@@ -1796,7 +1837,7 @@ window.FUFU={state:()=>({screen:curScreen,level:M&&M.n,basket:M?M.basket.map(b=>
  soup:()=>SO&&{phase:SO.phase,soup:SO.soup,step:SO.step,stir:SO.stir,picks:Object.assign({},SO.picks),res:SO.res},soupCfg:()=>SOUPC,soupDemo:(ids,S,water)=>{if(!M)return false;M.basket=ids.map(id=>({id}));M.S=S;M.water=water;RES=evaluate();goSoup();return true},
  book:()=>bookCount(),openBook:t=>book(t),facts:()=>COUNTRY.helper.facts.map(f=>({id:f.id,ing:f.ing,say:f.say,note:f.note})),fact:id=>ajmFact(factFor(id)),land:()=>document.body.classList.contains('land'),country:()=>COUNTRY.id,
  market:(n)=>LEVELS[n].lanes.map(c=>({name:c.name,base:Object.assign({},c.pool),tuned:tunePool(c.pool,SV.mamaLesson)})),
- mood:()=>MOM_MOOD,exprList:()=>EXPR,memoryLine:()=>memoryLine(),
+ mood:()=>MOM_MOOD,exprList:()=>EXPR,setWorst:v=>{WORST_FORCE=v||null},momLog:()=>MOMLOG.slice(),momPending:()=>!!momPending,potOn:()=>$('#potact').classList.contains('on'),memoryLine:()=>memoryLine(),
  setMemory:(o)=>{SV.runMem=Object.assign({},o);persist();return memoryLine()},
  previewMemory:()=>{if(curScreen!=='s-market'||!M)return '';M.hints=M.hints||{};M.hints.goal=1;return speakMemory()},
  showExpr:(mood,line)=>{show('s-mom');['#saysub','#tip','#soupnote','#resbox','#missed','#dyk'].forEach(s=>$(s).innerHTML='');

@@ -2,14 +2,30 @@
 
 Plain words, for players. Newest first.
 
+## v1.9: Mama hides her disappointment (Dec 4, 2026)
+
+Released on itch.io and GitHub Pages only. GamePix stays on its current version until the January bundle, so this is a chance to see how players react before it goes there.
+
+- **Poor pots get a new face sequence.** Hope, a small falter, a polite smile. For the worst pots it ends on a quiet, flat face. Three small new faces (hope, polite smile, flat) in the same style as Mama's others. The falter reuses her "so-so" face.
+- **Mama never says she dislikes the dish.** A middle result gets one polite line, "Thank you for cooking." The worst result gets silence, or "I'm not hungry, you go ahead and eat," while she quietly takes the pot to the sink to wash it (a small pot-and-cloth picture). The silent and spoken versions alternate (saved on the device), so testers see both.
+- **Her tip on the worst result is labeled "Cooking note"** instead of "Mama's tip," so she is not lecturing while she is quiet.
+- **Old lines retired:** "Ah. My child." and "So-so." are gone, and the phone-vibration and sad sound on the worst result are removed. The share card and share text no longer quote a complaint.
+- **An empty pot** gets a polite smile and "It's all right," with her hug. No pot washing, since nothing was cooked.
+- **Good and great results are unchanged:** warm, proud, with the star and the same sounds.
+- **Mama's faces** now has 9 faces (the falter, the polite smile and the flat face are new; the old "long silence" face is retired from the collection).
+- **Reduced motion** skips the sequence and shows the last face straight away.
+- Pressing Try again, Next level, Share or Menu during the sequence skips ahead, so stars and progress are always saved.
+- **Unchanged:** the score, stars and unlocks, last-pot memory (it still reads your last pot the same way), the soup step, and Korea levels 1 to 3.
+
 ## Next GamePix bundle
 
-GamePix has v1.5 (it is in review). When the monthly bundle goes up (v1.6, v1.7 and v1.8), this is everything players will see that is new since v1.5:
+GamePix has v1.5 (it is in review). When the monthly bundle goes up (v1.6 to v1.9), this is everything players will see that is new since v1.5:
 
 - **A soup step (v1.7).** After you make the fufu, you help Mama make a soup to go with it. Pick egusi or okra, then choose what gives it body, deep flavor, greens and heat from the Korean market. For egusi, the close stand-in is pumpkin + sunflower seeds, half and half (pumpkin seeds alone are off in texture). Nothing is scored, and nothing is wrong. Mama explains each choice. You can skip it any time, or turn it off in Settings. The soup facts were checked and verified by Ivy.
 - **Mama's reaction now includes the soup.** The result screen shows the soup you made and a line from Mama. Her face and your stars still depend on the fufu only.
 - **A new Soups page in the Recipe book (v1.7).** Two soups and 15 soup ingredients to unlock.
 - **Mama's closing tip changed (v1.7).** When she gives you a star, she now asks you to try both soups.
+- **Mama hides her disappointment (v1.9, tested first on itch.io and GitHub Pages).** Poor pots get hope, a falter and a polite smile. The worst pot ends flat and quiet: no complaint, just silence or "I'm not hungry, you go ahead and eat," while she quietly washes the pot. Medium pots get one polite line. Good results are unchanged.
 - **Mama's expressions (v1.8).** She has a proud smile, a side-eye if you rush or skip, a "taste it again" squint, and a small nod when you get it right. You can collect them in Mama's faces.
 - **Mama remembers your last pot (v1.8).** The next time you play, she might say "Last time the fufu was lumpy. Let's see today." A warm line if you make a few good pots in a row. Never shaming. "My child" is saved for a few special lines, like when she is proud of you.
 - **Mama teaches by showing (v1.8).** If a step goes sideways, she takes the cup or the pestle and shows you, instead of a "wrong" message. No fail screens, and still no extra timers.
